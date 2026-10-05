@@ -40,7 +40,7 @@ public class UserModel extends BaseModel<UserBean> {
 			prestmt.setLong(8, bean.getRoleId());
 			prestmt.setInt(9, bean.getUnsuccessfulLogin());
 			prestmt.setString(10, bean.getGender());
-			prestmt.setDate(11, new java.sql.Date(bean.getLastLogin().getTime()));
+			prestmt.setTimestamp(11, bean.getLastLogin());
 			prestmt.setString(12, bean.getUserLock());
 			prestmt.setString(13, bean.getRegisteredIp());
 			prestmt.setString(14, bean.getLastLoginIp());
@@ -90,7 +90,7 @@ public class UserModel extends BaseModel<UserBean> {
 			prestmt.setLong(7, bean.getRoleId());
 			prestmt.setInt(8, bean.getUnsuccessfulLogin());
 			prestmt.setString(9, bean.getGender());
-			prestmt.setDate(10, new java.sql.Date(bean.getLastLogin().getTime()));
+			prestmt.setTimestamp(10, bean.getLastLogin());
 			prestmt.setString(11, bean.getUserLock());
 			prestmt.setString(12, bean.getRegisteredIp());
 			prestmt.setString(13, bean.getLastLoginIp());
@@ -170,6 +170,18 @@ public class UserModel extends BaseModel<UserBean> {
 
 		return sql.toString();
 	}
+	
+	public UserBean authenticate(String login, String password) {
+
+		UserBean bean = findByLogin(login);
+
+		if (bean != null && bean.getPassword().equals(password)) {
+			return bean;
+		}
+		return null;
+
+	}
+
 
 	@Override
 	public String getTable() {

@@ -1,5 +1,6 @@
 package in.co.rays.proj4.test;
 
+import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -41,7 +42,7 @@ public class TestUserModel {
 		bean.setRoleId(1);
 		bean.setUnsuccessfulLogin(0);
 		bean.setGender("Male");
-		bean.setLastLogin(sdf.parse("2024/02/13"));
+		bean.setLastLogin(new Timestamp(0));
 		bean.setUserLock("N");
 		bean.setRegisteredIp("192.168.1.10");
 		bean.setLastLoginIp("192.168.1.10");
@@ -64,7 +65,7 @@ public class TestUserModel {
 		bean.setRoleId(1);
 		bean.setUnsuccessfulLogin(0);
 		bean.setGender("Male");
-		bean.setLastLogin(sdf.parse("2024/02/13"));
+//		bean.setLastLogin(sdf.parse("2024/02/13"));
 		bean.setUserLock("N");
 		bean.setRegisteredIp("192.168.1.10");
 		bean.setLastLoginIp("192.168.1.10");
