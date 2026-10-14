@@ -2,7 +2,9 @@ package in.co.rays.proj4.controller;
 
 import java.io.IOException;
 
+import in.co.rays.proj4.bean.RoleBean;
 import in.co.rays.proj4.bean.UserBean;
+import in.co.rays.proj4.model.RoleModel;
 import in.co.rays.proj4.model.UserModel;
 import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
@@ -56,6 +58,7 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 
 		if (op != null) {
 			HttpSession session = request.getSession();
+			ServletUtility.setSuccessMessage("user logout successfully", request);
 			session.invalidate();
 		}
 
@@ -72,6 +75,7 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 
 		UserBean bean = populateBean(request);
 		UserModel model = getModel();
+		RoleModel rmodel = new RoleModel();
 
 		if (OP_SIGNIN.equalsIgnoreCase(op)) {
 			UserModel m = getModel();
@@ -79,6 +83,8 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 
 			if (bean != null) {
 				session.setAttribute("user", bean);
+				RoleBean rbean = rmodel.findByPk(bean.getRoleId());
+				session.setAttribute("role", rbean.getName());
 				ServletUtility.redirect(ORSView.WELCOME_CTL, request, response);
 				return;
 			}

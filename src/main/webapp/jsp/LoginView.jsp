@@ -7,16 +7,18 @@
 <title>Login Page</title>
 </head>
 <body>
-<%
+	<%
 	String errMsg = ServletUtility.getErrorMessage(request);
-%>
+	String succMsg = ServletUtility.getSuccessMessage(request);
+	%>
 
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
 
 		<h1>Login</h1>
-		
+
+		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
 
 		<form action="<%=ORSView.LOGIN_CTL%>" method="post">
