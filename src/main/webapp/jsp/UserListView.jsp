@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<%@page import="in.co.rays.proj4.util.HTMLUtility"%>
+<%@page import="in.co.rays.proj4.controller.BaseCtl"%>
 <%@page import="in.co.rays.proj4.model.RoleModel"%>
 <%@page import="in.co.rays.proj4.bean.UserBean"%>
 <%@page import="java.util.List"%>
@@ -13,9 +15,11 @@
 <body>
 
 	<%
+	List<RoleBean> roleList = (List) request.getAttribute("roleList");
 	String succMsg = ServletUtility.getSuccessMessage(request);
 	String errMsg = ServletUtility.getErrorMessage(request);
 	List<UserBean> list = ServletUtility.getList(request);
+	List<UserBean> nextList = (List<UserBean>) request.getAttribute("nextList");
 	int pageNo = ServletUtility.getPageNo(request);
 	int pageSize = ServletUtility.getPageSize(request);
 	int index = (pageNo - 1) * pageSize + 1;
@@ -25,13 +29,36 @@
 
 	<div align="center">
 
-		<h3>User List</h3>
+		<h1>User List</h1>
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
 
-		<form>
+		<form action="<%=ORSView.USER_LIST_CTL%>" method="post">
+
+			<!--========================Table for searching=================================-->
+			<table>
+				<tr>
+					<td><input type="text" name="firstName" value=""
+						placeholder="search by firstName"></td>
+
+					<td><input type="text" name="lastName" value=""
+						placeholder="search by lastName"></td>
+
+					<td><%=HTMLUtility.getList("roleId", "", roleList)%></td>
+
+					<td><input type="date" name="dob" value=""></td>
+
+					<td><input type="submit" name="operation"
+						value="<%=BaseCtl.OP_SEARCH%>"></td>
+				</tr>
+			</table>
+
+			<!--==========================User List Table===================================-->
 			<table border="1px" width="100%">
 				<tr style="background: skyblue">
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
+						All</th>
 					<th>S No.</th>
 					<th>First Name</th>
 					<th>Last Name</th>
@@ -39,6 +66,7 @@
 					<th>Gender</th>
 					<th>Role</th>
 					<th>D.O.B</th>
+					<th>Edit</th>
 				</tr>
 				<%
 				while (it.hasNext()) {
@@ -46,8 +74,9 @@
 					RoleModel model = new RoleModel();
 					RoleBean Rbean = model.findByPk(bean.getRoleId());
 				%>
-				<tr align="center">
-
+				<tr align="center" style="background: light grey">
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getFirstName()%></td>
 					<td><%=bean.getLastName()%></td>
@@ -55,11 +84,32 @@
 					<td><%=bean.getGender()%></td>
 					<td><%=Rbean.getName()%></td>
 					<td><%=bean.getDob()%></td>
+					<td><a href="<%=ORSView.USER_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 				</tr>
 
 				<%
 				}
 				%>
+			</table>
+
+			<!-- ==========================Table for Buttons======================================-->
+			<table width="100%">
+
+				<input type="hidden" name="pageNo" value="<%=pageNo%>">
+
+
+				<tr>
+					<td><input type="submit" name="operation"
+						<%=pageNo == 1 ? "disabled" : ""%>
+						value="<%=BaseCtl.OP_PREVIOUS%>"></td>
+						
+					<td align="center"><input type="submit" name="operation"
+						value="<%=BaseCtl.OP_DELETE%>"></td>
+						
+					<td align="right"><input type="submit" name="operation"
+						<%=nextList.size() == 0 ? "disabled" : ""%>
+						value="<%=BaseCtl.OP_NEXT%>"></td>
+				</tr>
 			</table>
 		</form>
 

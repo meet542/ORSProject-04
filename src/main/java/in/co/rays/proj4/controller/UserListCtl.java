@@ -1,13 +1,28 @@
 package in.co.rays.proj4.controller;
 
+import java.util.List;
+
+import in.co.rays.proj4.bean.RoleBean;
 import in.co.rays.proj4.bean.UserBean;
+import in.co.rays.proj4.model.RoleModel;
 import in.co.rays.proj4.model.UserModel;
 import in.co.rays.proj4.util.DataUtility;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
-@WebServlet("/UserListCtl")
+@WebServlet("/ctl/UserListCtl")
 public class UserListCtl extends BaseListCtl<UserBean, UserModel>{
+	
+	@Override
+	protected void preload(HttpServletRequest request) {
+
+		RoleModel model = new RoleModel();
+		
+		List<RoleBean> roleList =  model.search(null, 0, 0);
+		
+		request.setAttribute("roleList", roleList);
+		
+	}
 	
 	@Override
 	protected UserBean populateBean(HttpServletRequest request) {

@@ -1,107 +1,79 @@
+<!DOCTYPE html>
 <%@page import="in.co.rays.proj4.controller.CollegeCtl"%>
-<%@page import="com.sunilos.p4.ctl.BaseCtl"%>
-<%@page import="com.sunilos.p4.util.DataUtility"%>
-<%@page import="com.sunilos.p4.util.ServletUtility"%>
+<%@page import="in.co.rays.proj4.controller.LoginCtl"%>
+<%@page import="in.co.rays.proj4.util.ServletUtility"%>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Add College</title>
+</head>
+<body>
 
+	<%
+	String succ = ServletUtility.getSuccessMessage(request);
+	String error = ServletUtility.getErrorMessage(request);
+	%>
 
+	<%@ include file="Header.jsp"%>
 
-<%
-String _suc = ServletUtility.getSuccessMessage(request);
-String _err = ServletUtility.getErrorMessage(request);
-%>
+	<div align="center">
 
-<div class="container py-4" style="max-width: 640px;">
-	<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+		<h1>Add College</h1>
 
-		<div class="card-header text-white border-0 py-3 px-4"
-			style="background: linear-gradient(135deg, #0d2137 0%, #1565c0 100%);">
-			<h5 class="mb-0 fw-bold">
-				<i class="bi bi-bank2 me-2"></i>
-				<%=bean.getId() > 0 ? "Edit College" : "Add College"%>
-			</h5>
-		</div>
+		<h3 style="color: green"><%=succ%></h3>
+		<h3 style="color: red"><%=error%></h3>
 
-		<div class="card-body px-4 py-4">
+		<form action="<%=ORSView.COLLEGE_CTL%>" method="post">
 
-			<%
-			if (_suc != null && !_suc.isEmpty()) {
-			%>
-			<div class="alert alert-success py-2">
-				<i class="bi bi-check-circle-fill me-2"></i><%=_suc%></div>
-			<%
-			}
-			%>
-			<%
-			if (_err != null && !_err.isEmpty()) {
-			%>
-			<div class="alert alert-danger py-2">
-				<i class="bi bi-exclamation-triangle-fill me-2"></i><%=_err%></div>
-			<%
-			}
-			%>
+			<table>
 
-			<form action="CollegeCtl" method="POST">
-				<input type="hidden" name="id" value="<%=bean.getId()%>"> <input
-					type="hidden" name="createdBy" value="<%=bean.getCreatedBy()%>">
-				<input type="hidden" name="modifiedBy"
-					value="<%=bean.getModifiedBy()%>"> <input type="hidden"
-					name="createdDatetime"
-					value="<%=DataUtility.getTimestamp(bean.getCreatedDatetime())%>">
-				<input type="hidden" name="modifiedDatetime"
-					value="<%=DataUtility.getTimestamp(bean.getModifiedDatetime())%>">
+				<tr>
+					<th>Name</th>
+					<td><input type="text" name="name"
+						placeholder="Enter College Name" value=""></td>
+					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
+				</tr>
 
-				<div class="mb-3">
-					<label class="form-label fw-semibold">Name <span
-						class="text-danger">*</span></label> <input type="text" name="name"
-						class="form-control"
-						value="<%=DataUtility.getStringData(bean.getName())%>">
-					<div class="text-danger small mt-1"><%=ServletUtility.getErrorMessage("name", request)%></div>
-				</div>
+				<tr>
+					<th>Address</th>
+					<td><input type="text" name="address"
+						placeholder="Enter College Address" value=""></td>
+					<td style="color: red"><%=ServletUtility.getErrorMessage("address", request)%></td>
+				</tr>
 
-				<div class="mb-3">
-					<label class="form-label fw-semibold">Address <span
-						class="text-danger">*</span></label> <input type="text" name="address"
-						class="form-control"
-						value="<%=DataUtility.getStringData(bean.getAddress())%>">
-					<div class="text-danger small mt-1"><%=ServletUtility.getErrorMessage("address", request)%></div>
-				</div>
+				<tr>
+					<th>State</th>
+					<td><input type="text" name="state"
+						placeholder="Enter College State" value=""></td>
+					<td style="color: red"><%=ServletUtility.getErrorMessage("state", request)%></td>
+				</tr>
 
-				<div class="row g-3 mb-3">
-					<div class="col-md-6">
-						<label class="form-label fw-semibold">State <span
-							class="text-danger">*</span></label> <input type="text" name="state"
-							class="form-control"
-							value="<%=DataUtility.getStringData(bean.getState())%>">
-						<div class="text-danger small mt-1"><%=ServletUtility.getErrorMessage("state", request)%></div>
-					</div>
-					<div class="col-md-6">
-						<label class="form-label fw-semibold">City <span
-							class="text-danger">*</span></label> <input type="text" name="city"
-							class="form-control"
-							value="<%=DataUtility.getStringData(bean.getCity())%>">
-						<div class="text-danger small mt-1"><%=ServletUtility.getErrorMessage("city", request)%></div>
-					</div>
-				</div>
+				<tr>
+					<th>City</th>
+					<td><input type="text" name="city"
+						placeholder="Enter College City" value=""></td>
+					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
+				</tr>
 
-				<div class="mb-4">
-					<label class="form-label fw-semibold">Phone No <span
-						class="text-danger">*</span></label> <input type="text" name="phoneNo"
-						class="form-control"
-						value="<%=DataUtility.getStringData(bean.getPhoneNo())%>">
-					<div class="text-danger small mt-1"><%=ServletUtility.getErrorMessage("phoneNo", request)%></div>
-				</div>
+				<tr>
+					<th>Phone No.</th>
+					<td><input type="text" name="phoneNo"
+						placeholder="Enter College Phone No." value=""></td>
+					<td style="color: red"><%=ServletUtility.getErrorMessage("phoneNo.", request)%></td>
+				</tr>
 
-				<div class="d-flex gap-2 pt-2 border-top">
-					<button type="submit" name="operation" value="<%=BaseCtl.OP_SAVE%>"
-						class="btn btn-primary">
-						<i class="bi bi-save me-1"></i> Save
-					</button>
+				<tr>
+					<th></th>
+					<td><input type="submit" name="operation"
+						value="<%=CollegeCtl.OP_SAVE%>"></td>
+				</tr>
 
-					<a href="CollegeListCtl?id=0" class="btn btn-secondary ms-auto">
-						<i class="bi bi-x-circle me-1"></i> Cancel
-					</a>
-				</div>
-			</form>
-		</div>
+			</table>
+
+		</form>
+
 	</div>
-</div>
+
+	<%@include file="Footer.jsp"%>
+</body>
+</html>

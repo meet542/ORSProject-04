@@ -1,16 +1,30 @@
 package in.co.rays.proj4.controller;
 
 import java.util.Iterator;
+import java.util.List;
 
+import in.co.rays.proj4.bean.RoleBean;
 import in.co.rays.proj4.bean.UserBean;
+import in.co.rays.proj4.model.RoleModel;
 import in.co.rays.proj4.model.UserModel;
 import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
-@WebServlet("/UserCtl")
+@WebServlet("/ctl/UserCtl")
 public class UserCtl extends BaseCtl<UserBean, UserModel> {
+	
+	@Override
+	protected void preload(HttpServletRequest request) {
+		
+		RoleModel model = new RoleModel();
+		
+		List<RoleBean> list = model.search(null, 0, 0);
+		
+		request.setAttribute("roleList", list);
+		
+	}
 
 	@Override
 	protected boolean validate(HttpServletRequest request) {
@@ -74,6 +88,7 @@ public class UserCtl extends BaseCtl<UserBean, UserModel> {
 		bean.setGender(DataUtility.getString(request.getParameter("gender")));
 		bean.setDob(DataUtility.getDate(request.getParameter("dob")));
 		bean.setRoleId(DataUtility.getInt(request.getParameter("roleId")));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 
 		populateDTO(bean, request);
 

@@ -34,7 +34,9 @@
 			<table border="1px" width="100%">
 
 				<tr style="background: skyblue">
-
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
+						All</th>
 					<th>S No.</th>
 					<th>Name</th>
 					<th>Description</th>
@@ -45,7 +47,8 @@
 					RoleBean bean = it.next();
 				%>
 				<tr align="center">
-
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
@@ -55,12 +58,16 @@
 				%>
 			</table>
 
+			<input type="hidden" name="pageNo" value="<%=pageNo%>">
+
 			<table width="100%">
-				<input type="hidden" name="pageNo" value="<%=pageNo%>">
+
 				<tr>
 					<td><input type="submit" name="operation"
 						<%=pageNo == 1 ? "disabled" : ""%>
 						value="<%=BaseCtl.OP_PREVIOUS%>"></td>
+					<td align="center"><input type="submit" name="operation"
+						value="<%=BaseCtl.OP_DELETE%>"></td>
 					<td align="right"><input type="submit" name="operation"
 						<%=nextList.size() == 0 ? "disabled" : ""%>
 						value="<%=BaseCtl.OP_NEXT%>"></td>

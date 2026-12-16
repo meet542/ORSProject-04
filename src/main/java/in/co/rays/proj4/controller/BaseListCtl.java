@@ -10,6 +10,7 @@ import in.co.rays.proj4.util.ServletUtility;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import net.sf.jasperreports.web.actions.SearchAction;
 
 public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> extends BaseCtl<B, M> {
 
@@ -18,7 +19,7 @@ public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> exten
 			throws ServletException, IOException {
 
 		M model = getModel();
-		BaseBean bean = populateBean(request);
+		B bean = populateBean(request);
 
 		int pageNo = 1;
 		int pageSize = 5;
@@ -41,17 +42,32 @@ public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> exten
 		String op = DataUtility.getString(request.getParameter("operation"));
 		M model = getModel();
 		B bean = populateBean(request);
-		int pageNo = 1;
+		int pageNo = DataUtility.getInt(request.getParameter("pageNo"));
 		int pageSize = 5;
 
+		if (OP_DELETE.equalsIgnoreCase(op)) {
+			String[] ids = request.getParameterValues("ids");
+			if (ids != null && ids.length > 0) {
+				for (String id : ids) {
+					model.delete(DataUtility.getInt(id));
+				}
+				ServletUtility.setSuccessMessage("Record deleted successfully", request);
+			} else {
+				ServletUtility.setErrorMessage("Select at least one record to delete", request);
+			}
+		}
+
 		if (OP_NEXT.equalsIgnoreCase(op)) {
-			pageNo = DataUtility.getInt(request.getParameter("pageNo"));
 			pageNo++;
 		}
 
 		if (OP_PREVIOUS.equalsIgnoreCase(op)) {
-			pageNo = DataUtility.getInt(request.getParameter("pageNo"));
 			pageNo--;
+		}
+
+		/* =========================Search operation ==============================*/
+		if (OP_SEARCH.equalsIgnoreCase(op)) {
+			pageNo = 1;
 		}
 
 		List<B> list = model.search(bean, pageNo, pageSize);

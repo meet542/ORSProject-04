@@ -40,14 +40,14 @@ public interface ORSView {
 
 	public String MARKSHEET_CTL = APP_CONTEXT + "/ctl/MarksheetCtl";
 	public String MARKSHEET_LIST_CTL = APP_CONTEXT + "/ctl/MarksheetListCtl";
-	public String USER_CTL = APP_CONTEXT + "/UserCtl";
-	public String USER_LIST_CTL = APP_CONTEXT + "/UserListCtl";
+	public String USER_CTL = APP_CONTEXT + "/ctl/UserCtl";
+	public String USER_LIST_CTL = APP_CONTEXT + "/ctl/UserListCtl";
 	public String COLLEGE_CTL = APP_CONTEXT + "/ctl/CollegeCtl";
 	public String COLLEGE_LIST_CTL = APP_CONTEXT + "/ctl/CollegeListCtl";
-	public String STUDENT_CTL = APP_CONTEXT + "/StudentCtl";
-	public String STUDENT_LIST_CTL = APP_CONTEXT + "/StudentListCtl";
-	public String ROLE_CTL = APP_CONTEXT + "/RoleCtl";
-	public String ROLE_LIST_CTL = APP_CONTEXT + "/RoleListCtl";
+	public String STUDENT_CTL = APP_CONTEXT + "/ctl/StudentCtl";
+	public String STUDENT_LIST_CTL = APP_CONTEXT + "/ctl/StudentListCtl";
+	public String ROLE_CTL = APP_CONTEXT + "/ctl/RoleCtl";
+	public String ROLE_LIST_CTL = APP_CONTEXT + "/ctl/RoleListCtl";
 	public String COURSE_CTL = APP_CONTEXT + "/ctl/CourseCtl";
 	public String COURSE_LIST_CTL = APP_CONTEXT + "/ctl/CourseListCtl";
 	public String SUBJECT_CTL = APP_CONTEXT + "/ctl/SubjectCtl";
@@ -61,7 +61,7 @@ public interface ORSView {
 	public String MY_PROFILE_CTL = APP_CONTEXT + "/ctl/MyProfileCtl";
 	public String FORGET_PASSWORD_CTL = APP_CONTEXT + "/ForgetPasswordCtl";
 	public String MARKSHEET_MERIT_LIST_CTL = APP_CONTEXT + "/ctl/MarksheetMeritListCtl";
-	public String UPLOAD_PHOTO_CTL = APP_CONTEXT + "/ctl/uploadphoto";
+	public String UPLOAD_PHOTO_CTL = APP_CONTEXT + "/ctl/uploadPhoto";
 
 	public String FACULTY_VIEW = PAGE_FOLDER + "/FacultyView.jsp";
 	public String FACULTY_LIST_VIEW = PAGE_FOLDER + "/FacultyListView.jsp";

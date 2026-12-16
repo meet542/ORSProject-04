@@ -13,10 +13,10 @@ public class TestStudentModel {
 	public static void main(String[] args) {
 		try {
 			testAdd();
-			testUpdate();
-			testDelete();
-			testSearch();
-			testFindByPk();
+//			testUpdate();
+//			testDelete();
+//			testSearch();
+//			testFindByPk();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

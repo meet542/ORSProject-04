@@ -106,7 +106,7 @@ public class FacultyBean extends BaseBean {
 			setMobileNo(rs.getString("mobile_no"));
 			setAddress(rs.getString("address"));
 			setGender(rs.getString("gender"));
-			setDob(rs.getDate("dob"));
+			setDob(rs.getDate("date_of_birth"));
 			
 		} catch (Exception e) {
 			e.printStackTrace();

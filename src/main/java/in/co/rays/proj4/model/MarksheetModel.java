@@ -107,7 +107,6 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 		StringBuffer sql = new StringBuffer();
 
 		if (bean != null) {
-			System.out.println("service" + bean.getName());
 			if (bean.getId() > 0) {
 				sql.append(" AND id = " + bean.getId());
 			}
@@ -124,7 +123,7 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 				sql.append(" AND chemistry = " + bean.getChemistry());
 			}
 			if (bean.getMaths() != null && bean.getMaths() > 0) {
-				sql.append(" AND maths = '" + bean.getMaths());
+				sql.append(" AND maths = " + bean.getMaths());
 			}
 
 		}

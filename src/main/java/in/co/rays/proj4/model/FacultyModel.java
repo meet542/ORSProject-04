@@ -26,6 +26,8 @@ public class FacultyModel extends BaseModel<FacultyBean> {
 		CollegeModel cModel = new CollegeModel();
 		CollegeBean cBean = cModel.findByPk(bean.getCollegeId());
 		bean.setCollegeName(cBean.getName());
+		
+		System.out.println(bean.getCollegeName());
 
 		try {
 

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <%@page import="in.co.rays.proj4.controller.RoleCtl"%>
+<%@page import="in.co.rays.proj4.bean.RoleBean"%>
+<%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.controller.LoginCtl"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <html>
@@ -8,6 +10,9 @@
 <title>Add Role</title>
 </head>
 <body>
+
+	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.RoleBean"
+		scope="request"></jsp:useBean>
 
 	<%
 	String succ = ServletUtility.getSuccessMessage(request);
@@ -18,12 +23,14 @@
 
 	<div align="center">
 
-		<h1>Add Role</h1>
+		<h1><%=bean != null && bean.getId() > 0 ? "Update Role" : "Add Role"%></h1>
 
 		<h3 style="color: green"><%=succ%></h3>
 		<h3 style="color: red"><%=error%></h3>
 
 		<form action="<%=ORSView.ROLE_CTL%>" method="post">
+			<input type="hidden" name="id"
+				value="">
 
 			<table>
 

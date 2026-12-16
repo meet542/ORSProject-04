@@ -28,7 +28,7 @@ public class UserModel extends BaseModel<UserBean> {
 			conn.setAutoCommit(false);
 
 			PreparedStatement prestmt = conn
-					.prepareStatement("insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+					.prepareStatement("insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
 			prestmt.setLong(1, pk);
 			prestmt.setString(2, bean.getFirstName());
@@ -48,6 +48,7 @@ public class UserModel extends BaseModel<UserBean> {
 			prestmt.setString(16, bean.getModifiedBy());
 			prestmt.setTimestamp(17, bean.getCreatedDatetime());
 			prestmt.setTimestamp(18, bean.getModifiedDatetime());
+			prestmt.setString(19, bean.getPhoto());
 
 			prestmt.executeUpdate();
 			conn.commit();
@@ -133,7 +134,7 @@ public class UserModel extends BaseModel<UserBean> {
 				sql.append(" and first_name like '" + bean.getFirstName() + "%'");
 			}
 			if (bean.getLastName() != null && bean.getLastName().length() > 0) {
-				sql.append(" and last_name like '%" + bean.getLastName() + "%'");
+				sql.append(" and last_name like '" + bean.getLastName() + "%'");
 			}
 			if (bean.getLogin() != null && bean.getLogin().length() > 0) {
 				sql.append(" and login like '" + bean.getLogin() + "%'");
@@ -142,7 +143,7 @@ public class UserModel extends BaseModel<UserBean> {
 				sql.append(" and password like '" + bean.getPassword() + "%'");
 			}
 			if (bean.getDob() != null && bean.getDob().getDate() > 0) {
-				sql.append(" and dob = " + bean.getDob());
+				sql.append(" and dob = '" + new java.sql.Date(bean.getDob().getTime()) + "'");
 			}
 			if (bean.getMobileNo() != null && bean.getMobileNo().length() > 0) {
 				sql.append(" and mobile_no = " + bean.getMobileNo());
@@ -180,6 +181,28 @@ public class UserModel extends BaseModel<UserBean> {
 		}
 		return null;
 
+	}
+	
+	public void uploadPhoto(long id,String photo) throws ApplicationException{
+		
+		Connection conn = null;
+		
+		try {
+			conn = JDBCDataSource.getConnection();
+			conn.setAutoCommit(false);
+			PreparedStatement prestmt = conn.prepareStatement("update st_user set photo = ? where id = ?");
+			
+			prestmt.setString(1, photo);
+			prestmt.setLong(2, id);
+			
+			prestmt.executeUpdate();
+			conn.commit();
+			
+		} catch (Exception e) {
+			JDBCDataSource.trnRollBack(conn);
+			JDBCDataSource.closeConnection(conn);
+		}
+		
 	}
 
 

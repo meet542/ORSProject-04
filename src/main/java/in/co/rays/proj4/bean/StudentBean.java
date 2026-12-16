@@ -84,7 +84,7 @@ public class StudentBean extends BaseBean{
 			setCollegeName(rs.getString("college_name"));
 			setFirstName(rs.getString("first_name"));
 			setLastName(rs.getString("last_name"));
-			setDob(rs.getDate("dob"));
+			setDob(rs.getDate("date_of_birth"));
 			setMobileNo(rs.getString("mobile_no"));
 			setEmail(rs.getString("email"));
 			
