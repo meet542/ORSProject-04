@@ -94,7 +94,7 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 		if(OP_SIGN_UP.equalsIgnoreCase(op)) {
 			
 			try {
-				model.add(bean);
+				model.register(bean);
 				ServletUtility.setSuccessMessage("User is registred, Login now", request);
 				
 			} catch (DuplicateRecordException e) {

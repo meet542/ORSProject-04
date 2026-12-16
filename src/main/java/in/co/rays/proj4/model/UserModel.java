@@ -2,10 +2,14 @@ package in.co.rays.proj4.model;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.HashMap;
 
 import in.co.rays.proj4.bean.UserBean;
 import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
+import in.co.rays.proj4.util.EmailBuilder;
+import in.co.rays.proj4.util.EmailMessage;
+import in.co.rays.proj4.util.EmailUtility;
 import in.co.rays.proj4.util.JDBCDataSource;
 
 public class UserModel extends BaseModel<UserBean> {
@@ -120,7 +124,6 @@ public class UserModel extends BaseModel<UserBean> {
 		return bean;
 	}
 
-	@SuppressWarnings("deprecation")
 	@Override
 	public String getWhereClause(UserBean bean) {
 
@@ -171,7 +174,7 @@ public class UserModel extends BaseModel<UserBean> {
 
 		return sql.toString();
 	}
-	
+
 	public UserBean authenticate(String login, String password) {
 
 		UserBean bean = findByLogin(login);
@@ -182,29 +185,107 @@ public class UserModel extends BaseModel<UserBean> {
 		return null;
 
 	}
-	
-	public void uploadPhoto(long id,String photo) throws ApplicationException{
-		
+
+	public void uploadPhoto(long id, String photo) throws ApplicationException {
+
 		Connection conn = null;
-		
+
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 			PreparedStatement prestmt = conn.prepareStatement("update st_user set photo = ? where id = ?");
-			
+
 			prestmt.setString(1, photo);
 			prestmt.setLong(2, id);
-			
+
 			prestmt.executeUpdate();
 			conn.commit();
-			
+
 		} catch (Exception e) {
 			JDBCDataSource.trnRollBack(conn);
 			JDBCDataSource.closeConnection(conn);
 		}
-		
+
 	}
 
+	public long register(UserBean bean) {
+
+		long i = add(bean);
+
+		HashMap<String, String> map = new HashMap<String, String>();
+		EmailMessage msg = new EmailMessage();
+
+		map.put("login", bean.getLogin());
+		map.put("password", bean.getPassword());
+
+		msg.setTo(bean.getLogin());
+		msg.setSubject("User Registration");
+		msg.setMessage(EmailBuilder.getUserRegistrationMessage(map));
+		msg.setMessageType(EmailMessage.HTML_MSG);
+
+		EmailUtility.sendMail(msg);
+
+		return i;
+
+	}
+	
+	public UserBean forgetPassword(String login) {
+		
+		UserBean bean = findByLogin(login);
+		
+		System.out.println("bean: " + bean.getFirstName());
+		
+		HashMap<String, String> map = new HashMap<String, String>();
+		EmailMessage msg = new EmailMessage();
+		
+		if(bean != null) {
+		
+			map.put("login", bean.getLogin());
+			map.put("password", bean.getPassword());
+			map.put("firstName", bean.getFirstName());
+			map.put("lastName", bean.getLastName());
+			
+			msg.setTo(bean.getLogin());
+			msg.setSubject("Forget Password");
+			msg.setMessage(EmailBuilder.getForgetPasswordMessage(map));
+			msg.setMessageType(EmailMessage.HTML_MSG);
+			
+			EmailUtility.sendMail(msg);
+		}
+		
+		return bean;
+		
+	}
+	
+	public UserBean changePassword(String login, String oldPassword, String newPassword) {
+		
+		UserBean bean = findByLogin(login);
+		
+		HashMap<String, String> map = new HashMap<String, String>();
+		EmailMessage msg = new EmailMessage();
+		
+		if(bean != null && bean.getPassword().equals(oldPassword)) {
+			
+			bean.setPassword(newPassword);
+			
+			update(bean);
+		
+			map.put("login", bean.getLogin());
+			map.put("password", bean.getPassword());
+			map.put("firstName", bean.getFirstName());
+			map.put("lastName", bean.getLastName());
+			
+			msg.setTo(bean.getLogin());
+			msg.setSubject("Change Password");
+			msg.setMessage(EmailBuilder.getChangePasswordMessage(map));
+			msg.setMessageType(EmailMessage.HTML_MSG);
+			
+			EmailUtility.sendMail(msg);
+		}
+		
+		return bean;
+		
+	}
 
 	@Override
 	public String getTable() {

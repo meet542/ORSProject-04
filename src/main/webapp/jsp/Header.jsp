@@ -38,6 +38,7 @@
 	<a href="<%=ORSView.SUBJECT_LIST_CTL%>">Subject List</a> |
 	<a href="<%=ORSView.MARKSHEET_CTL%>">Add Marksheet</a> |
 	<a href="<%=ORSView.MARKSHEET_LIST_CTL%>">Marksheet List</a> |
+	<a href="<%=ORSView.FORGET_PASSWORD_CTL%>">Forget Password</a>|
 	<br>
 	<a href="<%=ORSView.LOGIN_CTL + "?operation=logout"%>">Logout</a> |
 

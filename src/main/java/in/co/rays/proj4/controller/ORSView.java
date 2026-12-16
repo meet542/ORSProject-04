@@ -35,6 +35,8 @@ public interface ORSView {
 	public String MARKSHEET_MERIT_LIST_VIEW = PAGE_FOLDER + "/MarksheetMeritListView.jsp";
 	public String PRODUCT_VIEW = PAGE_FOLDER + "/ProductView.jsp";
 	public String PRODUCT_LIST_VIEW = PAGE_FOLDER + "/ProductListView.jsp";
+	public String FOOD_WASTE_VIEW = PAGE_FOLDER + "/FoodWasteView.jsp";
+	public String FOOD_WASTE_LIST_VIEW = PAGE_FOLDER + "/FoodWasteListView.jsp";
 
 	public String ERROR_CTL = "/ctl/MarksheetCtl";
 
@@ -62,6 +64,8 @@ public interface ORSView {
 	public String FORGET_PASSWORD_CTL = APP_CONTEXT + "/ForgetPasswordCtl";
 	public String MARKSHEET_MERIT_LIST_CTL = APP_CONTEXT + "/ctl/MarksheetMeritListCtl";
 	public String UPLOAD_PHOTO_CTL = APP_CONTEXT + "/ctl/uploadPhoto";
+	public String FOOD_WASTE_CTL = APP_CONTEXT + "/ctl/FoodWasteCtl";
+	public String FOOD_WASTE_LIST_CTL = APP_CONTEXT + "/ctl/FoodWasteListCtl";
 
 	public String FACULTY_VIEW = PAGE_FOLDER + "/FacultyView.jsp";
 	public String FACULTY_LIST_VIEW = PAGE_FOLDER + "/FacultyListView.jsp";
