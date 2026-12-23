@@ -79,6 +79,7 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel>{
 		
 		FacultyBean bean = new FacultyBean();
 		
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setCollegeId(DataUtility.getLong(request.getParameter("clgId")));
 		bean.setFirstName(DataUtility.getString(request.getParameter("firstName")));
 		bean.setLastName(DataUtility.getString(request.getParameter("lastName")));

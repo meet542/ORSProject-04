@@ -40,7 +40,7 @@ public class SubjectCtl extends BaseCtl<SubjectBean, SubjectModel> {
 		}
 		
 		if (DataValidator.isNull(request.getParameter("courseId"))) {
-			request.setAttribute("CourseId", "Course is required");
+			request.setAttribute("courseId", "Course is required");
 			pass = false;
 		}
 
@@ -51,6 +51,7 @@ public class SubjectCtl extends BaseCtl<SubjectBean, SubjectModel> {
 	protected SubjectBean populateBean(HttpServletRequest request) {
 		SubjectBean bean = new SubjectBean();
 		
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setName(DataUtility.getString(request.getParameter("name")));
 		bean.setDescription(DataUtility.getString(request.getParameter("description")));
 		bean.setCourseId(DataUtility.getLong(request.getParameter("courseId")));

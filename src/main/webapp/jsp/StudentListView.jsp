@@ -47,6 +47,7 @@
 					<th>Email</th>
 					<th>Mobile No.</th>
 					<th>Date of Birth</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -63,7 +64,8 @@
 					<td><%=bean.getEmail()%></td>
 					<td><%=bean.getMobileNo()%></td>
 					<td><%=bean.getDob()%></td>
-					
+					<td><a href="<%=ORSView.STUDENT_CTL + "?id=" + bean.getId()%>">Edit</a></td>
+
 				</tr>
 				<%
 				}
@@ -76,7 +78,7 @@
 					<td><input type="submit" name="operation"
 						<%=pageNo == 1 ? "disabled" : ""%>
 						value="<%=BaseCtl.OP_PREVIOUS%>"></td>
-						<td align="center"><input type="submit" name="operation"
+					<td align="center"><input type="submit" name="operation"
 						value="<%=BaseCtl.OP_DELETE%>"></td>
 					<td align="right"><input type="submit" name="operation"
 						<%=nextList.size() == 0 ? "disabled" : ""%>

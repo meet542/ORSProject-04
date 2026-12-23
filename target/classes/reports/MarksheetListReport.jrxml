@@ -1,0 +1,96 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="MarksheetReport" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="91e1acb3-bff8-47b1-a431-bc10ef85f0ea">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MySQLAdapter"/>
+	<query language="SQL"><![CDATA[
+    SELECT * FROM st_marksheet
+]]></query>
+	<field name="id" class="java.lang.Long"/>
+	<field name="rollNo" class="java.lang.String"/>
+	<field name="studentId" class="java.lang.Long"/>
+	<field name="name" class="java.lang.String"/>
+	<field name="physics" class="java.lang.Integer"/>
+	<field name="chemistry" class="java.lang.Integer"/>
+	<field name="maths" class="java.lang.Integer"/>
+	<background/>
+	<title height="62">
+		<element kind="frame" uuid="9b7839e6-22fa-4bbc-bbbb-d6793c0a472b" x="-20" y="0" width="842" height="58" backcolor="#167D87" mode="Opaque">
+			<element kind="staticText" uuid="fdd07a81-fe23-4af9-b87e-50a6ffe942b0" x="0" y="0" width="842" height="58" forecolor="#FFFFFF" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Marksheet List Report]]></text>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="12"/>
+	<columnHeader height="30">
+		<element kind="rectangle" uuid="da371b6e-a4b8-4d82-a6db-6503cfd61262" x="0" y="0" width="802" height="29" backcolor="#E8F1F2" mode="Opaque">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="93243be4-6c67-4fe5-8253-2b65b11d60ea" x="0" y="0" width="42" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="c85d1576-4ca7-4beb-ad34-ecf4f8ed777d" x="42" y="0" width="78" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Roll No]]></text>
+		</element>
+		<element kind="staticText" uuid="c9e51831-8195-4617-a7b6-1a0680bef636" x="120" y="0" width="85" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Student ID]]></text>
+		</element>
+		<element kind="staticText" uuid="648639c1-9dac-462b-8702-ab4aadc7b929" x="205" y="0" width="155" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Student Name]]></text>
+		</element>
+		<element kind="staticText" uuid="f6b1d60d-d56c-462e-b1b6-26c62f5392cb" x="360" y="0" width="78" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Physics]]></text>
+		</element>
+		<element kind="staticText" uuid="2076ec45-bc0a-441c-95b4-3cafcac13d26" x="438" y="0" width="88" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Chemistry]]></text>
+		</element>
+		<element kind="staticText" uuid="be4a0c53-2511-452b-afbb-28b7e00d45aa" x="526" y="0" width="78" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Maths]]></text>
+		</element>
+		<element kind="staticText" uuid="6d88b0b3-a23a-463a-b78b-cb3f1f4f7a5a" x="604" y="0" width="90" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Total]]></text>
+		</element>
+		<element kind="staticText" uuid="914b1b25-c2c1-4fc4-9e29-b9e20ab51ed7" x="694" y="0" width="108" height="29" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Percentage]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="29">
+			<element kind="line" uuid="b6a5785f-d39e-4d5a-8b96-5247fca305ff" x="0" y="28" width="802" height="1" forecolor="#BFCBCD"/>
+			<element kind="textField" uuid="215f4d78-e971-4ecf-a58b-93171e421a87" x="0" y="0" width="42" height="28" forecolor="#333333" fontSize="10.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{id}]]></expression>
+			</element>
+			<element kind="textField" uuid="4892dc46-c1e5-4fb7-9e88-194e16a7399f" x="42" y="0" width="78" height="28" forecolor="#333333" fontSize="10.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{rollNo}]]></expression>
+			</element>
+			<element kind="textField" uuid="2664be00-f474-4e9c-96fd-a5212f526106" x="120" y="0" width="85" height="28" forecolor="#333333" fontSize="10.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{studentId}]]></expression>
+			</element>
+			<element kind="textField" uuid="5853129f-aaf9-4d70-9d47-2440cd102452" x="205" y="0" width="155" height="28" forecolor="#333333" fontSize="10.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{name}]]></expression>
+			</element>
+			<element kind="textField" uuid="8ce1f090-cb5d-4227-87c7-78fc9269c0f5" x="360" y="0" width="78" height="28" forecolor="#333333" fontSize="10.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{physics}]]></expression>
+			</element>
+			<element kind="textField" uuid="3b5d6001-a9f4-42e5-bbc8-f3e069897945" x="438" y="0" width="88" height="28" forecolor="#333333" fontSize="10.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{chemistry}]]></expression>
+			</element>
+			<element kind="textField" uuid="4f3f72a1-65b1-41d2-a52d-646ed833d32b" x="526" y="0" width="78" height="28" forecolor="#333333" fontSize="10.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{maths}]]></expression>
+			</element>
+			<element kind="textField" uuid="40609b79-9665-40df-b760-0b353f35e0ac" x="604" y="0" width="90" height="28" forecolor="#24545B" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{physics} + $F{chemistry} + $F{maths}]]></expression>
+			</element>
+			<element kind="textField" uuid="7e985c5f-1b0c-40dd-a965-81b10a6583a9" x="694" y="0" width="108" height="28" forecolor="#167D87" fontSize="10.0" pattern="#,##0.00'%'" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[(($F{physics} + $F{chemistry} + $F{maths}) / 300.0) * 100]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="24">
+		<element kind="line" uuid="b0112fbc-291a-42b9-8903-7ce6cf156475" x="15" y="0" width="775" height="16" forecolor="#D5E0E2"/>
+		<element kind="textField" uuid="4151d28b-de49-44d5-8df7-022ae302f5fa" x="0" y="5" width="150" height="15" forecolor="#777777" fontSize="8.0" pattern="dd-MM-yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="192e2500-9623-4ef0-a599-6bb3703c636c" x="700" y="5" width="102" height="15" forecolor="#777777" fontSize="8.0" hTextAlign="Right">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

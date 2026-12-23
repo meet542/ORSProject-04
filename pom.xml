@@ -14,6 +14,7 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.compiler.source>21</maven.compiler.source>
 		<maven.compiler.target>21</maven.compiler.target>
+		<jackson.version>2.18.8</jackson.version>
 	</properties>
 
 	<dependencies>
@@ -74,24 +75,68 @@
 			<version>8.0.30</version>
 		</dependency>
 
-		<!-- Jackson - JSON serialization for REST endpoints -->
+
+		<!-- Jackson Dependencies - Compatible with JasperReports 7.0.8 -->
+
+		<!-- Jackson Core -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-core</artifactId>
-			<version>2.15.2</version>
+			<version>${jackson.version}</version>
 		</dependency>
+
+		<!-- Jackson Databind -->
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-			<version>2.15.2</version>
+			<version>${jackson.version}</version>
+		</dependency>
+
+		<!-- Jackson Annotations -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-annotations</artifactId>
+			<version>${jackson.version}</version>
+		</dependency>
+
+		<!-- Jackson XML -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.dataformat</groupId>
+			<artifactId>jackson-dataformat-xml</artifactId>
+			<version>${jackson.version}</version>
+		</dependency>
+
+
+		<!-- StAX2 API -->
+		<dependency>
+			<groupId>org.codehaus.woodstox</groupId>
+			<artifactId>stax2-api</artifactId>
+			<version>4.2.2</version>
+		</dependency>
+
+		<!-- Keep all your other existing dependencies here -->
+
+		<!-- JasperReports JDT Compiler -->
+		<dependency>
+			<groupId>net.sf.jasperreports</groupId>
+			<artifactId>jasperreports-jdt</artifactId>
+			<version>7.0.8</version>
 		</dependency>
 
 		<!-- JasperReports - PDF report generation -->
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports</artifactId>
-			<version>6.20.6</version>
+			<version>7.0.8</version>
 		</dependency>
+
+		<!-- JasperReports PDF Extension -->
+		<dependency>
+			<groupId>net.sf.jasperreports</groupId>
+			<artifactId>jasperreports-pdf</artifactId>
+			<version>7.0.8</version>
+		</dependency>
+
 
 		<!-- JUnit 5 -->
 		<dependency>

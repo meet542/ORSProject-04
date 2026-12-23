@@ -38,6 +38,7 @@ public class CourseCtl extends BaseCtl<CourseBean, CourseModel> {
 
 		CourseBean bean = new CourseBean();
 
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setName(DataUtility.getString(request.getParameter("name")));
 		bean.setDescription(DataUtility.getString(request.getParameter("description")));
 		bean.setDuration(DataUtility.getString(request.getParameter("duration")));

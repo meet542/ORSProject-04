@@ -29,6 +29,11 @@
 		<h1>Role List</h1>
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
+		
+		<button>
+			<a href="<%=ORSView.ROLE_REPORT_CTL%>">Print Role Report</a>
+		</button>
+		
 		<form action="<%=ORSView.ROLE_LIST_CTL%>" method="post">
 
 			<table border="1px" width="100%">
@@ -40,6 +45,7 @@
 					<th>S No.</th>
 					<th>Name</th>
 					<th>Description</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -52,6 +58,7 @@
 					<td><%=index++%></td>
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
+					<td><a href="<%=ORSView.ROLE_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 				</tr>
 				<%
 				}

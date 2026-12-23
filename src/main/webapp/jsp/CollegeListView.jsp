@@ -30,6 +30,11 @@
 		<h1>College List</h1>
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
+		
+		<button>
+			<a href="<%=ORSView.COLLEGE_REPORT_CTL%>">Print College Report</a>
+		</button>
+		
 		<form action="<%=ORSView.COLLEGE_LIST_CTL%>" method="post">
 
 			<table>
@@ -54,6 +59,7 @@
 					<th>State</th>
 					<th>City</th>
 					<th>Phone No.</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -69,6 +75,7 @@
 					<td><%=bean.getState()%></td>
 					<td><%=bean.getCity()%></td>
 					<td><%=bean.getPhoneNo()%></td>
+					<td><a href="<%=ORSView.COLLEGE_CTL  + "?id=" + bean.getId()%>">Edit</a></td>
 
 				</tr>
 				<%

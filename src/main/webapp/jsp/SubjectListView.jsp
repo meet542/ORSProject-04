@@ -6,7 +6,7 @@
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="java.util.List"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -15,7 +15,7 @@
 </head>
 <body>
 
-<%
+	<%
 	String succMsg = ServletUtility.getSuccessMessage(request);
 	String errMsg = ServletUtility.getErrorMessage(request);
 	List<SubjectBean> list = ServletUtility.getList(request);
@@ -37,13 +37,14 @@
 			<table border="1px" width="100%">
 
 				<tr style="background: skyblue">
-				<th><input type="checkbox"
+					<th><input type="checkbox"
 						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
 						All</th>
 					<th>S No.</th>
 					<th>Name</th>
 					<th>Description</th>
 					<th>Course</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -53,13 +54,14 @@
 					CourseBean cBean = model.findByPk(bean.getCourseId());
 				%>
 				<tr align="center">
-				<td><input type="checkbox" name="ids"
+					<td><input type="checkbox" name="ids"
 						value="<%=bean.getId()%>"></td>
-				
+
 					<td><%=index++%></td>
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
-					<td><%=cBean.getName()%>
+					<td><%=cBean.getName()%></td>
+					<td><a href="<%=ORSView.SUBJECT_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 				</tr>
 				<%
 				}

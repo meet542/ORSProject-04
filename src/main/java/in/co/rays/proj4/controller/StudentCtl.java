@@ -10,7 +10,6 @@ import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
-import net.sf.jasperreports.types.date.DateRangeBaseSQLEqualityClause;
 
 @WebServlet("/ctl/StudentCtl")
 public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
@@ -68,6 +67,7 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 	protected StudentBean populateBean(HttpServletRequest request) {
 		StudentBean bean = new StudentBean();
 
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setCollegeId(DataUtility.getLong(request.getParameter("clgId")));
 		bean.setFirstName(DataUtility.getString(request.getParameter("firstName")));
 		bean.setLastName(DataUtility.getString(request.getParameter("lastName")));

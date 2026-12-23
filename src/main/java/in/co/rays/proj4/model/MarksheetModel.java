@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 
 import in.co.rays.proj4.bean.MarksheetBean;
+import in.co.rays.proj4.bean.StudentBean;
 import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
@@ -13,11 +14,14 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 	@Override
 	public long add(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 
-		MarksheetBean existBean = findByName(bean.getName());
-
-		if (existBean != null) {
-			throw new DuplicateRecordException("name already exist");
+		MarksheetBean duplicateMarksheet = findByRollNo(bean.getRollNo());
+		if (duplicateMarksheet != null) {
+			throw new DuplicateRecordException("❌ Roll number already exist");
 		}
+
+		StudentModel sModel = new StudentModel();
+		StudentBean sBean = sModel.findByPk(bean.getStudentId());
+		bean.setName(sBean.getFirstName() + " " + sBean.getLastName());
 
 		Connection conn = null;
 		long pk = nextPk();
@@ -57,11 +61,15 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 	@Override
 	public void update(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 
-		MarksheetBean existBean = findByName(bean.getName());
+		MarksheetBean existBean = findByRollNo(bean.getRollNo());
 
 		if (existBean != null && existBean.getId() != bean.getId()) {
-			throw new DuplicateRecordException("role name already exist");
+			throw new DuplicateRecordException(" ❌ Role number already exist");
 		}
+
+		StudentModel sModel = new StudentModel();
+		StudentBean sBean = sModel.findByPk(bean.getStudentId());
+		bean.setName(sBean.getFirstName() + " " + sBean.getLastName());
 
 		Connection conn = null;
 
@@ -99,6 +107,13 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 		MarksheetBean bean = findByUniqueColumn("name", name);
 		return bean;
 
+	}
+
+	public MarksheetBean findByRollNo(String rollNo) {
+		
+		MarksheetBean bean = findByUniqueColumn("roll_no", rollNo);
+		return bean;
+		
 	}
 
 	@Override

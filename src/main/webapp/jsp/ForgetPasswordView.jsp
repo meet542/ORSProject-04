@@ -5,12 +5,9 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Add Role</title>
+<title>Forget Password</title>
 </head>
 <body>
-
-	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.RoleBean"
-		scope="request"></jsp:useBean>
 
 	<%
 	String succ = ServletUtility.getSuccessMessage(request);

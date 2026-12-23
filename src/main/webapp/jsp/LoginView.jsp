@@ -16,7 +16,7 @@
 
 	<div align="center">
 
-		<h1>Login</h1>
+		<h1><%=ms.get("login.title")%></h1>
 
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
@@ -26,16 +26,16 @@
 			<table>
 
 				<tr>
-					<th>Login</th>
+					<th><%=ms.get("login.userid")%></th>
 					<td><input type="text" name="login"
-						placeholder="enter you login" value=""></td>
+						placeholder="Enter login Id" value=""></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("login", request)%></td>
 				</tr>
 
 				<tr>
-					<th>Password</th>
+					<th><%=ms.get("login.password")%></th>
 					<td><input type="password" name="password"
-						placeholder="enter you password" value=""></td>
+						placeholder="Enter password" value=""></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("password", request)%></td>
 				</tr>
 

@@ -2,7 +2,7 @@ package in.co.rays.proj4.test;
 
 import java.sql.Timestamp;
 import java.util.Date;
-import in.co.rays.proj4.util.JDBCDataSource;
+
 import in.co.rays.proj4.bean.RoleBean;
 import in.co.rays.proj4.model.RoleModel;
 

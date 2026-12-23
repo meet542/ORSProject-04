@@ -58,7 +58,7 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 
 		if (op != null) {
 			HttpSession session = request.getSession();
-			ServletUtility.setSuccessMessage("user logout successfully", request);
+			ServletUtility.setSuccessMessage("User logout successfully", request);
 			session.invalidate();
 		}
 

@@ -56,9 +56,7 @@ public class MessageSource {
 
 	public static void main(String[] args) {
 		MessageSource ms = MessageSource.getInstance();
-		// ms.setLocale("en");
-		String val = ms.get("login.userid");
-		System.out.println("-->" + val);
+		
 	}
 
 }

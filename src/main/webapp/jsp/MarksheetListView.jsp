@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<%@page import="in.co.rays.proj4.model.StudentModel"%>
+<%@page import="in.co.rays.proj4.bean.StudentBean"%>
 <%@page import="in.co.rays.proj4.controller.BaseCtl"%>
 <%@page import="in.co.rays.proj4.model.MarksheetModel"%>
 <%@page import="in.co.rays.proj4.bean.MarksheetBean"%>
@@ -30,13 +32,18 @@
 		<h1>Marksheet List</h1>
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
+		
+		<button>
+			<a href="<%=ORSView.MARKSHEET_REPORT_CTL%>">Print Marksheet
+				Report</a>
+		</button>
 
 		<form action="<%=ORSView.MARKSHEET_LIST_CTL%>" method="post">
 
 
 			<table border="1px" width="100%">
 				<tr style="background: skyblue">
-				<th><input type="checkbox"
+					<th><input type="checkbox"
 						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
 						All</th>
 					<th>S No.</th>
@@ -45,15 +52,16 @@
 					<th>Physics</th>
 					<th>Chemistry</th>
 					<th>Maths</th>
+					<th>Edit</th>
 				</tr>
 				<%
 				while (it.hasNext()) {
 					MarksheetBean bean = it.next();
-					MarksheetModel model = new MarksheetModel();
-					
+					StudentModel model = new StudentModel();
+		
 				%>
 				<tr align="center">
-				<td><input type="checkbox" name="ids"
+					<td><input type="checkbox" name="ids"
 						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getName()%></td>
@@ -61,6 +69,8 @@
 					<td><%=bean.getPhysics()%></td>
 					<td><%=bean.getChemistry()%></td>
 					<td><%=bean.getMaths()%></td>
+					<td><a
+						href="<%=ORSView.MARKSHEET_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 				</tr>
 
 				<%

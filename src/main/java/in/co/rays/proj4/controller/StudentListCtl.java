@@ -1,8 +1,6 @@
 package in.co.rays.proj4.controller;
 
-import in.co.rays.proj4.bean.FacultyBean;
 import in.co.rays.proj4.bean.StudentBean;
-import in.co.rays.proj4.model.FacultyModel;
 import in.co.rays.proj4.model.StudentModel;
 import in.co.rays.proj4.util.DataUtility;
 import jakarta.servlet.annotation.WebServlet;

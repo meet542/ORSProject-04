@@ -1,8 +1,6 @@
 package in.co.rays.proj4.controller;
 
-import in.co.rays.proj4.bean.BaseBean;
 import in.co.rays.proj4.bean.MarksheetBean;
-import in.co.rays.proj4.model.BaseModel;
 import in.co.rays.proj4.model.MarksheetModel;
 import in.co.rays.proj4.util.DataUtility;
 import jakarta.servlet.annotation.WebServlet;

@@ -31,7 +31,7 @@ public class FrontCtl implements Filter{
 		HttpSession session = req.getSession();
 		
 		if(session.getAttribute("user")==null) {
-			ServletUtility.setErrorMessage("session has been expired please re-login", req);
+			ServletUtility.setErrorMessage("Session has been expired 🤓, please re-login", req);
 			ServletUtility.forward(ORSView.LOGIN_VIEW, req, res);
 			return;
 		}

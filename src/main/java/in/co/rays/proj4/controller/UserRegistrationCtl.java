@@ -2,6 +2,7 @@ package in.co.rays.proj4.controller;
 
 import java.io.IOException;
 
+import in.co.rays.proj4.bean.RoleBean;
 import in.co.rays.proj4.bean.UserBean;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.model.UserModel;
@@ -35,23 +36,26 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 			request.setAttribute("login", "login is required");
 			pass = false;
 		} else if (!DataValidator.isEmail(request.getParameter("login"))) {
-			request.setAttribute("login", "login is not in valid formate");
+			request.setAttribute("login", "Invalid email Formate");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("password"))) {
-			request.setAttribute("password", "password is required");
+			request.setAttribute("password", "Password is required");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("confirmPassword"))) {
-			request.setAttribute("confirmPassword", "confirmPassword is required");
+			request.setAttribute("confirmPassword", "Confirm Password is required");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("gender"))) {
-			request.setAttribute("gender", "gender is required");
+			request.setAttribute("gender", "Gender is required");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("dob"))) {
-			request.setAttribute("dob", "dob is required");
+			request.setAttribute("dob", "Date of Birth is required");
+			pass = false;
+		}else if(DataValidator.isDate(request.getParameter("dob"))) {
+			request.setAttribute("dob", "Invalid Date Formate");
 			pass = false;
 		}
 		if (!request.getParameter("password").equals(request.getParameter("confirmPassword"))
@@ -68,13 +72,20 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 		UserBean bean = new UserBean();
 
 		bean.setFirstName(DataUtility.getString(request.getParameter("firstName")));
+		
 		bean.setLastName(DataUtility.getString(request.getParameter("lastName")));
+		
 		bean.setLogin(DataUtility.getString(request.getParameter("login")));
+		
 		bean.setPassword(DataUtility.getString(request.getParameter("password")));
+		
 		bean.setConfirmPassword(DataUtility.getString(request.getParameter("confirmPassword")));
+		
 		bean.setGender(DataUtility.getString(request.getParameter("gender")));
+		
 		bean.setDob(DataUtility.getDate(request.getParameter("dob")));
-		bean.setRoleId(2L);
+		
+		bean.setRoleId(RoleBean.STUDENT);
 		
 		populateDTO(bean, request);
 

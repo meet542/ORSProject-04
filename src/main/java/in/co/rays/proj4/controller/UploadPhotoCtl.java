@@ -1,9 +1,15 @@
 package in.co.rays.proj4.controller;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.List;
 
+import in.co.rays.proj4.bean.RoleBean;
 import in.co.rays.proj4.bean.UserBean;
+import in.co.rays.proj4.model.RoleModel;
 import in.co.rays.proj4.model.UserModel;
 import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
@@ -17,29 +23,93 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 
-@WebServlet("/ctl/uploadPhotoCtl")
+@WebServlet("/ctl/UploadPhotoCtl")
 @MultipartConfig
-public class UploadPhotoCtl extends HttpServlet{
-	
+public class UploadPhotoCtl extends HttpServlet {
+
 	@Override
-	protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		super.service(request, response);
-	}
-	
-	@Override
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
-	}
-	
-	@Override
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
+	protected void service(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
 		long id = DataUtility.getLong(request.getParameter("id"));
 		UserModel model = new UserModel();
 		UserBean bean = model.findByPk(id);
 		ServletUtility.setBean(bean, request);
-		
+
+		RoleModel rmodel = new RoleModel();
+
+		List<RoleBean> list = rmodel.search(null, 0, 0);
+
+		request.setAttribute("roleList", list);
+
+		super.service(request, response);
+	}
+
+	@Override
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+		long id = DataUtility.getLong(request.getParameter("id"));
+
+		UserModel model = new UserModel();
+		UserBean bean = null;
+
+		try {
+			bean = model.findByPk(id);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		String photoPath = PropertyReader.getValue("photoPath");
+
+		// User photo available
+		if (bean != null && DataValidator.isNotNull(bean.getPhoto())) {
+
+			File file = new File(photoPath, bean.getPhoto());
+
+			if (file.exists()) {
+
+				response.setContentType(getServletContext().getMimeType(file.getName()));
+
+				InputStream in = new java.io.FileInputStream(file);
+				OutputStream out = response.getOutputStream();
+
+				int bytes = in.read();
+
+				while (bytes != -1) {
+					out.write(bytes);
+					bytes = in.read();
+				}
+
+				in.close();
+				out.close();
+
+				return;
+			}
+		}
+
+		// Default photo
+		InputStream in = getServletContext().getResourceAsStream("/img/logo.png");
+
+		response.setContentType("image/png");
+
+		OutputStream out = response.getOutputStream();
+
+		int bytes = in.read();
+
+		while (bytes != -1) {
+			out.write(bytes);
+			bytes = in.read();
+		}
+
+		in.close();
+		out.close();
+	}
+
+	@Override
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
 		Part part = request.getPart("photo");
 
 		if (part == null || part.getSize() == 0) {
@@ -47,28 +117,47 @@ public class UploadPhotoCtl extends HttpServlet{
 			ServletUtility.forward(getView(), request, response);
 			return;
 		}
-		
+
 		String fileName = part.getSubmittedFileName();
-		
+
 		System.out.println("image name: " + fileName);
 
 		String photoPath = PropertyReader.getValue("photoPath");
 
 		System.out.println("folder path: " + photoPath);
-		
+
 		File folder = new File(photoPath);
-		
+
 		if (!folder.exists()) {
 			folder.mkdirs();
 		}
-		
+
 		File destFile = new File(folder, fileName);
-		
+
+		InputStream in = part.getInputStream();
+		FileOutputStream out = new FileOutputStream(destFile);
+
+		int i = in.read();
+
+		while (i != -1) {
+			out.write(i);
+			i = in.read();
+		}
+		in.close();
+		out.close();
+
+		long id = DataUtility.getLong(request.getParameter("id"));
+		UserModel model = new UserModel();
+
+		model.uploadPhoto(id, fileName);
+
+		ServletUtility.setSuccessMessage("photo uplodad successfully", request);
+		ServletUtility.forward(getView(), request, response);
+
 	}
-	
+
 	public String getView() {
 		return ORSView.USER_VIEW;
 	}
 
-	
 }

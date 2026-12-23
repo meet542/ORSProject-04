@@ -63,7 +63,7 @@ public interface ORSView {
 	public String MY_PROFILE_CTL = APP_CONTEXT + "/ctl/MyProfileCtl";
 	public String FORGET_PASSWORD_CTL = APP_CONTEXT + "/ForgetPasswordCtl";
 	public String MARKSHEET_MERIT_LIST_CTL = APP_CONTEXT + "/ctl/MarksheetMeritListCtl";
-	public String UPLOAD_PHOTO_CTL = APP_CONTEXT + "/ctl/uploadPhoto";
+	public String UPLOAD_PHOTO_CTL = APP_CONTEXT + "/ctl/UploadPhotoCtl";
 	public String FOOD_WASTE_CTL = APP_CONTEXT + "/ctl/FoodWasteCtl";
 	public String FOOD_WASTE_LIST_CTL = APP_CONTEXT + "/ctl/FoodWasteListCtl";
 

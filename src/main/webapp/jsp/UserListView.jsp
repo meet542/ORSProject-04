@@ -33,6 +33,14 @@
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
 
+		<button>
+			<a href="<%=ORSView.USER_REPORT_CTL%>">Print User Report</a>
+		</button>
+		<button>
+			<a href="<%=ORSView.JAVA_DOC_VIEW%>" target="_blank">Print Java
+				Doc</a>
+		</button>
+
 		<form action="<%=ORSView.USER_LIST_CTL%>" method="post">
 
 			<!--========================Table for searching=================================-->
@@ -60,6 +68,7 @@
 						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
 						All</th>
 					<th>S No.</th>
+					<th>Photo</th>
 					<th>First Name</th>
 					<th>Last Name</th>
 					<th>Login</th>
@@ -78,6 +87,16 @@
 					<td><input type="checkbox" name="ids"
 						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
+					<%-- <td><img
+						src="<%=ORSView.UPLOAD_PHOTO_CTL%>?id=<%=bean.getId()%>"
+						onerror="this.style.display='none';" alt="User Photo"
+						class="rounded-circle border" width="30" height="30"
+						style="object-fit: cover;"></td> --%>
+					<td><img
+						src="<%=ORSView.UPLOAD_PHOTO_CTL%>?id=<%=bean.getId()%>"
+						onerror="this.style.display='none';" alt="User Photo"
+						style="border-radius: 50%; border: 1px solid #999;" width="30"
+						height="30"object-fit:cover;"></td>
 					<td><%=bean.getFirstName()%></td>
 					<td><%=bean.getLastName()%></td>
 					<td><%=bean.getLogin()%></td>
@@ -102,10 +121,10 @@
 					<td><input type="submit" name="operation"
 						<%=pageNo == 1 ? "disabled" : ""%>
 						value="<%=BaseCtl.OP_PREVIOUS%>"></td>
-						
+
 					<td align="center"><input type="submit" name="operation"
 						value="<%=BaseCtl.OP_DELETE%>"></td>
-						
+
 					<td align="right"><input type="submit" name="operation"
 						<%=nextList.size() == 0 ? "disabled" : ""%>
 						value="<%=BaseCtl.OP_NEXT%>"></td>

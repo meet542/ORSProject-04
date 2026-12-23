@@ -37,8 +37,12 @@
 
 		<form action="<%=ORSView.FACULTY_LIST_CTL%>" method="post">
 
+
 			<table>
+
 				<tr>
+					<td><input type="text" name="mobileNo" value=""
+						placeholder="Search by mobile No."></td>
 					<td><%=HTMLUtility.getList("collegeId", "", collegeList)%></td>
 					<td><input type="submit" name="operation"
 						value="<%=BaseCtl.OP_SEARCH%>"></td>
@@ -60,6 +64,7 @@
 					<th>Address</th>
 					<th>Gender</th>
 					<th>Date of Birth</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -78,6 +83,7 @@
 					<td><%=bean.getAddress()%></td>
 					<td><%=bean.getGender()%></td>
 					<td><%=bean.getDob()%></td>
+					<td><a href="<%=ORSView.FACULTY_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 
 				</tr>
 				<%

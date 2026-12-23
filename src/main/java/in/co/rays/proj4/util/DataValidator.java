@@ -187,6 +187,17 @@ public class DataValidator {
 		}
 	}
 
+	public static boolean isValidMarks(String val) {
+
+		int marks = DataUtility.getInt(val);
+
+		if (marks >= 0 && marks <= 100) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+
 	public static void main(String[] args) {
 		System.out.println("Not Null  " + isNotNull("ABC"));
 		System.out.println(isNull(""));

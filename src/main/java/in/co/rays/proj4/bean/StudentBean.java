@@ -72,7 +72,7 @@ public class StudentBean extends BaseBean{
 	@Override
 	public String getValue() {
 		
-		return firstName;
+		return firstName + " " + lastName;
 	}
 	
 	@Override

@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.util.HashMap;
 
+import org.apache.log4j.Logger;
+
 import in.co.rays.proj4.bean.UserBean;
 import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
@@ -14,12 +16,17 @@ import in.co.rays.proj4.util.JDBCDataSource;
 
 public class UserModel extends BaseModel<UserBean> {
 
+	private static final Logger log = Logger.getLogger(UserModel.class);
+
 	@Override
 	public long add(UserBean bean) throws ApplicationException, DuplicateRecordException {
+
+		log.debug("UserModel add method started");
 
 		UserBean existBean = findByLogin(bean.getLogin());
 
 		if (existBean != null) {
+			log.warn("User already exists with login: " + bean.getLogin());
 			throw new DuplicateRecordException("login email already exist");
 		}
 
@@ -30,6 +37,8 @@ public class UserModel extends BaseModel<UserBean> {
 
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
+
+			log.debug("Database connection established for adding user");
 
 			PreparedStatement prestmt = conn
 					.prepareStatement("insert into " + getTable() + " values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
@@ -57,11 +66,15 @@ public class UserModel extends BaseModel<UserBean> {
 			prestmt.executeUpdate();
 			conn.commit();
 
+			log.info("User successfully added with ID: " + pk);
+
 		} catch (Exception e) {
+			log.error("Error occurred while adding user", e);
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
 		} finally {
 			JDBCDataSource.closeConnection(conn);
+			log.debug("Database connection closed after add operation");
 		}
 
 		return pk;
@@ -70,9 +83,12 @@ public class UserModel extends BaseModel<UserBean> {
 	@Override
 	public void update(UserBean bean) throws ApplicationException, DuplicateRecordException {
 
+		log.debug("UserModel update method started");
+
 		UserBean existBean = findByLogin(bean.getLogin());
 
 		if (existBean != null && existBean.getId() != bean.getId()) {
+			log.warn("Duplicate login found during user update: " + bean.getLogin());
 			throw new DuplicateRecordException("login email already exist");
 		}
 
@@ -83,8 +99,10 @@ public class UserModel extends BaseModel<UserBean> {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 
+			log.debug("Database connection established for updating user");
+
 			PreparedStatement prestmt = conn.prepareStatement("update " + getTable()
-					+ " set first_name = ?, last_name = ?, login = ?, password = ?, date_of_birth = ?, mobile_no = ?, role_id = ?, unsuccessful_login = ?, gender = ?, last_login = ?, user_lock = ?, registered_ip = ?, last_login_ip = ?, created_by = ?, modified_by = ?, created_datetime = ?, modified_datetime = ? where id = ?");
+					+ " set first_name = ?, last_name = ?, login = ?, password = ?, dob = ?, mobile_no = ?, role_id = ?, gender = ?, modified_by = ?, modified_datetime = ? where id = ?");
 
 			prestmt.setString(1, bean.getFirstName());
 			prestmt.setString(2, bean.getLastName());
@@ -93,39 +111,45 @@ public class UserModel extends BaseModel<UserBean> {
 			prestmt.setDate(5, new java.sql.Date(bean.getDob().getTime()));
 			prestmt.setString(6, bean.getMobileNo());
 			prestmt.setLong(7, bean.getRoleId());
-			prestmt.setInt(8, bean.getUnsuccessfulLogin());
-			prestmt.setString(9, bean.getGender());
-			prestmt.setTimestamp(10, bean.getLastLogin());
-			prestmt.setString(11, bean.getUserLock());
-			prestmt.setString(12, bean.getRegisteredIp());
-			prestmt.setString(13, bean.getLastLoginIp());
-			prestmt.setString(14, bean.getCreatedBy());
-			prestmt.setString(15, bean.getModifiedBy());
-			prestmt.setTimestamp(16, bean.getCreatedDatetime());
-			prestmt.setTimestamp(17, bean.getModifiedDatetime());
-			prestmt.setLong(18, bean.getId());
+			prestmt.setString(8, bean.getGender());
+			prestmt.setString(9, bean.getModifiedBy());
+			prestmt.setTimestamp(10, bean.getModifiedDatetime());
+			prestmt.setLong(11, bean.getId());
 
 			prestmt.executeUpdate();
 			conn.commit();
 
+			log.info("User successfully updated with ID: " + bean.getId());
+
 		} catch (Exception e) {
+			log.error("Error occurred while updating user", e);
 			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
 		} finally {
 			JDBCDataSource.closeConnection(conn);
+			log.debug("Database connection closed after update operation");
 		}
-
 	}
 
 	public UserBean findByLogin(String login) {
 
+		log.debug("UserModel findByLogin method started");
+
 		UserBean bean = findByUniqueColumn("login", login);
+
+		if (bean != null) {
+			log.info("User found with login: " + login);
+		} else {
+			log.warn("User not found with login: " + login);
+		}
 
 		return bean;
 	}
 
 	@Override
 	public String getWhereClause(UserBean bean) {
+
+		log.debug("UserModel getWhereClause method started");
 
 		StringBuffer sql = new StringBuffer();
 
@@ -169,30 +193,39 @@ public class UserModel extends BaseModel<UserBean> {
 			if (bean.getLastLoginIp() != null && bean.getLastLoginIp().length() > 0) {
 				sql.append(" and last_login_ip like '" + bean.getLastLoginIp() + "%'");
 			}
-
 		}
+
+		log.debug("User search condition generated successfully");
 
 		return sql.toString();
 	}
 
 	public UserBean authenticate(String login, String password) {
 
+		log.debug("UserModel authenticate method started");
+
 		UserBean bean = findByLogin(login);
 
 		if (bean != null && bean.getPassword().equals(password)) {
+			log.info("User authentication successful");
 			return bean;
 		}
-		return null;
 
+		log.warn("User authentication failed");
+
+		return null;
 	}
 
 	public void uploadPhoto(long id, String photo) throws ApplicationException {
+
+		log.debug("UserModel uploadPhoto method started");
 
 		Connection conn = null;
 
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
+
 			PreparedStatement prestmt = conn.prepareStatement("update st_user set photo = ? where id = ?");
 
 			prestmt.setString(1, photo);
@@ -201,14 +234,18 @@ public class UserModel extends BaseModel<UserBean> {
 			prestmt.executeUpdate();
 			conn.commit();
 
+			log.info("User photo uploaded successfully for ID: " + id);
+
 		} catch (Exception e) {
+			log.error("Error occurred while uploading user photo", e);
 			JDBCDataSource.trnRollBack(conn);
 			JDBCDataSource.closeConnection(conn);
 		}
-
 	}
 
 	public long register(UserBean bean) {
+
+		log.debug("UserModel register method started");
 
 		long i = add(bean);
 
@@ -225,66 +262,81 @@ public class UserModel extends BaseModel<UserBean> {
 
 		EmailUtility.sendMail(msg);
 
-		return i;
+		log.info("User registration email sent successfully");
 
+		return i;
 	}
-	
+
 	public UserBean forgetPassword(String login) {
-		
+
+		log.debug("UserModel forgetPassword method started");
+
 		UserBean bean = findByLogin(login);
-		
+
 		System.out.println("bean: " + bean.getFirstName());
-		
+
 		HashMap<String, String> map = new HashMap<String, String>();
 		EmailMessage msg = new EmailMessage();
-		
-		if(bean != null) {
-		
+
+		if (bean != null) {
+
 			map.put("login", bean.getLogin());
 			map.put("password", bean.getPassword());
 			map.put("firstName", bean.getFirstName());
 			map.put("lastName", bean.getLastName());
-			
+
 			msg.setTo(bean.getLogin());
 			msg.setSubject("Forget Password");
 			msg.setMessage(EmailBuilder.getForgetPasswordMessage(map));
 			msg.setMessageType(EmailMessage.HTML_MSG);
-			
+
 			EmailUtility.sendMail(msg);
+
+			log.info("Forgot password email sent successfully");
+
+		} else {
+			log.warn("Forgot password request received for non-existing user");
 		}
-		
+
 		return bean;
-		
 	}
-	
+
 	public UserBean changePassword(String login, String oldPassword, String newPassword) {
-		
+
+		log.debug("UserModel changePassword method started");
+
 		UserBean bean = findByLogin(login);
-		
+
 		HashMap<String, String> map = new HashMap<String, String>();
 		EmailMessage msg = new EmailMessage();
-		
-		if(bean != null && bean.getPassword().equals(oldPassword)) {
-			
+
+		System.out.println("name " + bean.getFirstName());
+
+		if (bean != null && bean.getPassword().equals(oldPassword)) {
+
 			bean.setPassword(newPassword);
-			
+
 			update(bean);
-		
+
 			map.put("login", bean.getLogin());
 			map.put("password", bean.getPassword());
 			map.put("firstName", bean.getFirstName());
 			map.put("lastName", bean.getLastName());
-			
+
 			msg.setTo(bean.getLogin());
 			msg.setSubject("Change Password");
 			msg.setMessage(EmailBuilder.getChangePasswordMessage(map));
 			msg.setMessageType(EmailMessage.HTML_MSG);
-			
+
 			EmailUtility.sendMail(msg);
+
+			log.info("Password changed successfully");
+
+		} else {
+			log.warn("Password change failed due to invalid user or old password");
 		}
-		
+
 		return bean;
-		
 	}
 
 	@Override

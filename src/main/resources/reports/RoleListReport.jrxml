@@ -1,0 +1,80 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="RoleReport" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8fa16d94-40b9-4d69-b701-7186e98a72d9">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MySQLAdapter"/>
+	<query language="SQL"><![CDATA[select * from st_role limit 0,5
+
+]]></query>
+	<field name="id" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_role"/>
+	</field>
+	<field name="name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="name"/>
+		<property name="com.jaspersoft.studio.field.label" value="name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_role"/>
+	</field>
+	<field name="description" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="description"/>
+		<property name="com.jaspersoft.studio.field.label" value="description"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_role"/>
+	</field>
+	<background/>
+	<title height="62">
+		<element kind="frame" uuid="5a159711-014d-4fc9-a390-56c045c0fb73" x="-20" y="0" width="595" height="58" backcolor="#167D87" mode="Opaque">
+			<element kind="staticText" uuid="43bcb738-774b-40c9-95c9-20d0acedd95c" x="0" y="0" width="595" height="58" forecolor="#FFFFFF" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Role List Report]]></text>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="12"/>
+	<columnHeader height="30">
+		<element kind="rectangle" uuid="da371b6e-a4b8-4d82-a6db-6503cfd61262" x="0" y="0" width="555" height="29" backcolor="#E8F1F2" mode="Opaque">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="94d06d73-d0aa-48e4-8e6e-493b7a7fdd55" x="0" y="0" width="130" height="29" forecolor="#24545B" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="00c11966-9323-4eb0-acd0-dc4439714528"/>
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="1c8ea49d-c6f9-449e-9fdb-f2c3e4a6185e" x="130" y="0" width="190" height="29" forecolor="#24545B" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1ac595fd-7d69-4d4c-814c-28cd6e6ba6c2"/>
+			<text><![CDATA[Name]]></text>
+		</element>
+		<element kind="staticText" uuid="6027dd28-3ae1-4399-ae94-a7a6f0ae2a61" x="320" y="0" width="235" height="29" forecolor="#24545B" fontSize="11.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4ee66427-4bff-4743-a2de-46602e30333e"/>
+			<text><![CDATA[Description]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="29">
+			<element kind="line" uuid="21b55231-4dc7-47c6-8792-ff11b61727a1" x="0" y="28" width="555" height="1" forecolor="#BFCBCD" positionType="FixRelativeToBottom"/>
+			<element kind="textField" uuid="8b4e1001-83c2-4ecd-a03b-424458959a84" x="0" y="0" width="130" height="28" forecolor="#333333" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="00c11966-9323-4eb0-acd0-dc4439714528"/>
+				<expression><![CDATA[$F{id}]]></expression>
+			</element>
+			<element kind="textField" uuid="6ded880b-3e4c-4fa5-9b8c-3298307678b7" x="130" y="0" width="190" height="28" forecolor="#333333" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1ac595fd-7d69-4d4c-814c-28cd6e6ba6c2"/>
+				<expression><![CDATA[$F{name}]]></expression>
+			</element>
+			<element kind="textField" uuid="4e0cbaf2-3313-4e1e-a5c5-9461f13c3bd3" x="320" y="0" width="235" height="28" forecolor="#333333" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4ee66427-4bff-4743-a2de-46602e30333e"/>
+				<expression><![CDATA[$F{description}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter/>
+	<pageFooter height="24">
+		<element kind="line" uuid="b0112fbc-291a-42b9-8903-7ce6cf156475" x="0" y="0" width="555" height="1" forecolor="#D5E0E2"/>
+		<element kind="textField" uuid="3112846a-57b8-4b2e-be34-98d9a1b667a2" x="350" y="5" width="165" height="15" forecolor="#777777" fontSize="8.0" hTextAlign="Right">
+			<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+		</element>
+		<element kind="textField" uuid="84063899-b7e7-43ef-b7d6-a2b6b01c9507" x="515" y="5" width="40" height="15" forecolor="#777777" fontSize="8.0" evaluationTime="Report">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="a6ebd443-046b-4e74-a24f-9f0683230134" x="0" y="5" width="150" height="15" forecolor="#777777" fontSize="8.0" pattern="EEEEE dd MMMMM yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageFooter>
+	<summary/>
+</jasperReport>
