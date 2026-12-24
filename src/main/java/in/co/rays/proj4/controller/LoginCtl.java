@@ -74,7 +74,6 @@ public class LoginCtl extends BaseCtl<UserBean, UserModel> {
 		HttpSession session = request.getSession();
 
 		UserBean bean = populateBean(request);
-		UserModel model = getModel();
 		RoleModel rmodel = new RoleModel();
 
 		if (OP_SIGNIN.equalsIgnoreCase(op)) {

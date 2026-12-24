@@ -22,66 +22,86 @@
 	%>
 	<%@ include file="Header.jsp"%>
 
-	<div align="center">
+	<div class="container my-4">
 
-		<h1>Role List</h1>
-		<h3 style="color: green"><%=succMsg%></h3>
-		<h3 style="color: red"><%=errMsg%></h3>
-		
-		<button>
-			<a href="<%=ORSView.ROLE_REPORT_CTL%>" target="_blank">Print Role Report PDF</a>
-		</button>
-		<button>
-			<a href="<%=ORSView.ROLE_REPORT_CTL + "?type=doc"%>">Print
-				Role Report DOC</a>
-		</button>
-		
+		<h3 class="text-center mb-3">Role List</h3>
+
+		<%
+		if (!succMsg.isEmpty()) {
+		%>
+		<div class="alert alert-success alert-dismissible fade show">
+			<button type="button" class="btn-close" data-bs-dismiss="alert"></button><%=succMsg%></div>
+		<%
+		}
+		%>
+
+		<%
+		if (!errMsg.isEmpty()) {
+		%>
+		<div class="alert alert-danger alert-dismissible fade show">
+			<button type="button" class="btn-close" data-bs-dismiss="alert"></button><%=errMsg%></div>
+		<%
+		}
+		%>
+
+		<div class="text-end mb-3">
+			<a href="<%=ORSView.ROLE_REPORT_CTL%>" target="_blank"
+				class="btn btn-outline-danger btn-sm">Print Role Report PDF</a> <a
+				href="<%=ORSView.ROLE_REPORT_CTL + "?type=doc"%>"
+				class="btn btn-outline-primary btn-sm">Print Role Report DOC</a>
+		</div>
+
 		<form action="<%=ORSView.ROLE_LIST_CTL%>" method="post">
 
-			<table border="1px" width="100%">
+			<div class="table-responsive">
+				<table
+					class="table table-bordered table-striped table-hover text-center align-middle">
 
-				<tr style="background: skyblue">
-					<th><input type="checkbox"
-						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
-						All</th>
-					<th>S No.</th>
-					<th>Name</th>
-					<th>Description</th>
-					<th>Edit</th>
-				</tr>
+					<thead class="table-dark">
+						<tr>
+							<th><input type="checkbox" class="form-check-input me-1"
+								onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
+								All</th>
+							<th>S No.</th>
+							<th>Name</th>
+							<th>Description</th>
+							<th>Edit</th>
+						</tr>
+					</thead>
 
-				<%
-				while (it.hasNext()) {
-					RoleBean bean = it.next();
-				%>
-				<tr align="center">
-					<td><input type="checkbox" name="ids"
-						value="<%=bean.getId()%>"></td>
-					<td><%=index++%></td>
-					<td><%=bean.getName()%></td>
-					<td><%=bean.getDescription()%></td>
-					<td><a href="<%=ORSView.ROLE_CTL + "?id=" + bean.getId()%>">Edit</a></td>
-				</tr>
-				<%
-				}
-				%>
-			</table>
+					<tbody>
+						<%
+						while (it.hasNext()) {
+							RoleBean bean = it.next();
+						%>
+						<tr>
+							<td><input type="checkbox" name="ids"
+								class="form-check-input" value="<%=bean.getId()%>"></td>
+							<td><%=index++%></td>
+							<td><%=bean.getName()%></td>
+							<td><%=bean.getDescription()%></td>
+							<td><a href="<%=ORSView.ROLE_CTL + "?id=" + bean.getId()%>"
+								class="btn btn-warning btn-sm">Edit</a></td>
+						</tr>
+						<%
+						}
+						%>
+					</tbody>
+				</table>
+			</div>
 
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
 
-			<table width="100%">
+			<div class="d-flex justify-content-between">
+				<input type="submit" name="operation" class="btn btn-secondary"
+					<%=pageNo == 1 ? "disabled" : ""%> value="<%=BaseCtl.OP_PREVIOUS%>">
 
-				<tr>
-					<td><input type="submit" name="operation"
-						<%=pageNo == 1 ? "disabled" : ""%>
-						value="<%=BaseCtl.OP_PREVIOUS%>"></td>
-					<td align="center"><input type="submit" name="operation"
-						value="<%=BaseCtl.OP_DELETE%>"></td>
-					<td align="right"><input type="submit" name="operation"
-						<%=nextList.size() == 0 ? "disabled" : ""%>
-						value="<%=BaseCtl.OP_NEXT%>"></td>
-				</tr>
-			</table>
+				<input type="submit" name="operation" class="btn btn-danger"
+					value="<%=BaseCtl.OP_DELETE%>"> <input type="submit"
+					name="operation" class="btn btn-secondary"
+					<%=nextList.size() == 0 ? "disabled" : ""%>
+					value="<%=BaseCtl.OP_NEXT%>">
+			</div>
 
 		</form>
 	</div>

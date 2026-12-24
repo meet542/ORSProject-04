@@ -3,7 +3,6 @@
 <%@page import="java.util.Iterator"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="java.util.List"%>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -24,79 +23,95 @@
 
 	<%@include file="Header.jsp"%>
 
-	<div align="center">
+	<div class="container-fluid my-4">
 
-		<h1>Student List</h1>
-		<h3 style="color: green"><%=succMsg%></h3>
-		<h3 style="color: red"><%=errMsg%></h3>
+		<h3 class="text-center mb-3">Student List</h3>
 
-		<button>
-			<a href="<%=ORSView.STUDENT_REPORT_CTL%>" target="_blank">Print
-				Student Report PDF</a>
-		</button>
-		<button>
-			<a href="<%=ORSView.STUDENT_REPORT_CTL + "?type=doc"%>">Print
-				Student Report DOC</a>
-		</button>
+		<%
+		if (!succMsg.isEmpty()) {
+		%>
+		<div class="alert alert-success alert-dismissible fade show">
+			<button type="button" class="btn-close" data-bs-dismiss="alert"></button><%=succMsg%></div>
+		<%
+		}
+		%>
+		<%
+		if (!errMsg.isEmpty()) {
+		%>
+		<div class="alert alert-danger alert-dismissible fade show">
+			<button type="button" class="btn-close" data-bs-dismiss="alert"></button><%=errMsg%></div>
+		<%
+		}
+		%>
+
+		<div class="text-end mb-3">
+			<a href="<%=ORSView.STUDENT_REPORT_CTL%>" target="_blank"
+				class="btn btn-outline-danger btn-sm">Print Student Report PDF</a> <a
+				href="<%=ORSView.STUDENT_REPORT_CTL + "?type=doc"%>"
+				class="btn btn-outline-primary btn-sm">Print Student Report DOC</a>
+		</div>
 
 		<form action="<%=ORSView.STUDENT_LIST_CTL%>" method="post">
 
-			<table border="1px" width="100%">
+			<div class="table-responsive">
+				<table
+					class="table table-bordered table-striped table-hover text-center align-middle">
+					<thead class="table-dark">
+						<tr>
+							<th><input type="checkbox" class="form-check-input me-1"
+								onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
+								All</th>
+							<th>S No.</th>
+							<th>College Name</th>
+							<th>First Name</th>
+							<th>Last Name</th>
+							<th>Email</th>
+							<th>Mobile No.</th>
+							<th>Date of Birth</th>
+							<th>Edit</th>
+						</tr>
+					</thead>
+					<tbody>
+						<%
+						while (it.hasNext()) {
+							StudentBean bean = it.next();
+						%>
+						<tr>
+							<td><input type="checkbox" name="ids"
+								class="form-check-input" value="<%=bean.getId()%>"></td>
+							<td><%=index++%></td>
+							<td><%=bean.getCollegeName()%></td>
+							<td><%=bean.getFirstName()%></td>
+							<td><%=bean.getLastName()%></td>
+							<td><%=bean.getEmail()%></td>
+							<td><%=bean.getMobileNo()%></td>
+							<td><%=bean.getDob()%></td>
+							<td><a
+								href="<%=ORSView.STUDENT_CTL + "?id=" + bean.getId()%>"
+								class="btn btn-warning btn-sm">Edit</a></td>
+						</tr>
+						<%
+						}
+						%>
+					</tbody>
+				</table>
+			</div>
 
-				<tr style="background: skyblue">
-					<th><input type="checkbox"
-						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">Select
-						All</th>
-					<th>S No.</th>
-					<th>College Name</th>
-					<th>First Name</th>
-					<th>Last Name</th>
-					<th>Email</th>
-					<th>Mobile No.</th>
-					<th>Date of Birth</th>
-					<th>Edit</th>
-				</tr>
+			<input type="hidden" name="pageNo" value="<%=pageNo%>">
 
-				<%
-				while (it.hasNext()) {
-					StudentBean bean = it.next();
-				%>
-				<tr align="center">
-					<td><input type="checkbox" name="ids"
-						value="<%=bean.getId()%>"></td>
-					<td><%=index++%></td>
-					<td><%=bean.getCollegeName()%></td>
-					<td><%=bean.getFirstName()%></td>
-					<td><%=bean.getLastName()%></td>
-					<td><%=bean.getEmail()%></td>
-					<td><%=bean.getMobileNo()%></td>
-					<td><%=bean.getDob()%></td>
-					<td><a href="<%=ORSView.STUDENT_CTL + "?id=" + bean.getId()%>">Edit</a></td>
-
-				</tr>
-				<%
-				}
-				%>
-			</table>
-
-			<table width="100%">
-				<input type="hidden" name="pageNo" value="<%=pageNo%>">
-				<tr>
-					<td><input type="submit" name="operation"
-						<%=pageNo == 1 ? "disabled" : ""%>
-						value="<%=BaseCtl.OP_PREVIOUS%>"></td>
-					<td align="center"><input type="submit" name="operation"
-						value="<%=BaseCtl.OP_DELETE%>"></td>
-					<td align="right"><input type="submit" name="operation"
-						<%=nextList.size() == 0 ? "disabled" : ""%>
-						value="<%=BaseCtl.OP_NEXT%>"></td>
-				</tr>
-			</table>
+			<div class="d-flex justify-content-between">
+				<input type="submit" name="operation" class="btn btn-dark"
+					<%=pageNo == 1 ? "disabled" : ""%> value="<%=BaseCtl.OP_PREVIOUS%>">
+				<input type="submit" name="operation" class="btn btn-danger"
+					value="<%=BaseCtl.OP_DELETE%>"> <input type="submit"
+					name="operation" class="btn btn-dark"
+					<%=nextList.size() == 0 ? "disabled" : ""%>
+					value="<%=BaseCtl.OP_NEXT%>">
+			</div>
 
 		</form>
 	</div>
 
 	<%@ include file="Footer.jsp"%>
-
 </body>
 </html>

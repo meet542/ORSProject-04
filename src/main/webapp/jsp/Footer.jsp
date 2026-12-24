@@ -1,31 +1,6 @@
-<html>
-<head>
+<div class="py-5"></div>
 
-<style type="text/css">
-#footer {
-	position: fixed;
-	left: 0;
-	width: 100%;
-	bottom: 0;
-	background-color: white;
-	color: black;
-	text-align: center;
-}
-</style>
-
-</head>
-
-<body>
-
-	<div id="footer">
-
-		<hr>
-
-		<H3>All rights reserved by Rays EdTech, SunilOS Infotech Pvt Ltd
-
-			Copyright &copy; 2026</H3>
-
-	</div>
-
-</body>
-</html>
+<footer class="fixed-bottom bg-dark text-white text-center py-2">
+	<small>All rights reserved by Rays EdTech, SunilOS Infotech Pvt Ltd.
+		Copyright &copy; 2026</small>
+</footer>

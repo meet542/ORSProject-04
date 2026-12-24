@@ -22,43 +22,61 @@
 
 	<%@ include file="Header.jsp"%>
 
-	<div align="center">
+	<div class="container my-4">
+		<div class="row justify-content-center">
+			<div class="col-md-8 col-lg-5">
+				<div class="card shadow">
+					<div class="card-body p-4">
 
-		<h1><%=bean != null && bean.getId() > 0 ? "Update Role" : "Add Role"%></h1>
+						<h3 class="text-center mb-3"><%=bean != null && bean.getId() > 0 ? "Update Role" : "Add Role"%></h3>
 
-		<h3 style="color: green"><%=succ%></h3>
-		<h3 style="color: red"><%=error%></h3>
+						<%
+						if (!succ.isEmpty()) {
+						%>
+						<div class="alert alert-success alert-dismissible fade show">
+							<button type="button" class="btn-close" data-bs-dismiss="alert"></button><%=succ%></div>
+						<%
+						}
+						%>
 
-		<form action="<%=ORSView.ROLE_CTL%>" method="post">
-			<input type="hidden" name="id"
-				value="<%=DataUtility.getStringData(bean.getId())%>">
+						<%
+						if (!error.isEmpty()) {
+						%>
+						<div class="alert alert-danger alert-dismissible fade show">
+							<button type="button" class="btn-close" data-bs-dismiss="alert"></button><%=error%></div>
+						<%
+						}
+						%>
 
-			<table>
+						<form action="<%=ORSView.ROLE_CTL%>" method="post">
+							<input type="hidden" name="id"
+								value="<%=DataUtility.getStringData(bean.getId())%>">
 
-				<tr>
-					<th>Name</th>
-					<td><input type="text" name="name"
-						placeholder="Enter role name" value="<%=DataUtility.getStringData(bean.getName())%>"></td>
-					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
-				</tr>
+							<div class="mb-3">
+								<label class="form-label">Name</label> <input type="text"
+									name="name" class="form-control" placeholder="Enter role name"
+									value="<%=DataUtility.getStringData(bean.getName())%>">
+								<div class="text-danger small"><%=ServletUtility.getErrorMessage("name", request)%></div>
+							</div>
 
-				<tr>
-					<th>Description</th>
-					<td><input type="text" name="description"
-						placeholder="Enter role description" value="<%=DataUtility.getStringData(bean.getDescription())%>"></td>
-					<td style="color: red"><%=ServletUtility.getErrorMessage("description", request)%></td>
-				</tr>
+							<div class="mb-3">
+								<label class="form-label">Description</label> <input type="text"
+									name="description" class="form-control"
+									placeholder="Enter role description"
+									value="<%=DataUtility.getStringData(bean.getDescription())%>">
+								<div class="text-danger small"><%=ServletUtility.getErrorMessage("description", request)%></div>
+							</div>
 
-				<tr>
-					<th></th>
-					<td><input type="submit" name="operation"
-						value="<%=bean != null && bean.getId() > 0 ? BaseCtl.OP_UPDATE : BaseCtl.OP_SAVE%>"></td>
-				</tr>
+							<div class="d-grid">
+								<input type="submit" name="operation" class="btn btn-dark"
+									value="<%=bean != null && bean.getId() > 0 ? BaseCtl.OP_UPDATE : BaseCtl.OP_SAVE%>">
+							</div>
 
-			</table>
-
-		</form>
-
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<%@include file="Footer.jsp"%>

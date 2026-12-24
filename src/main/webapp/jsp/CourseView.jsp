@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<%@page import="in.co.rays.proj4.controller.CourseCtl"%>
 <%@page import="in.co.rays.proj4.controller.BaseCtl"%>
-<%@page import="in.co.rays.proj4.controller.LoginCtl"%>
 <%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <html>
@@ -21,55 +19,69 @@
 
 	<%@ include file="Header.jsp"%>
 
-	<div align="center">
+	<div class="container my-4">
+		<div class="row justify-content-center">
+			<div class="col-md-8 col-lg-5">
+				<div class="card shadow">
+					<div class="card-body p-4">
 
-		<h1><%=bean != null && bean.getId() > 0 ? "Update Course" : "Add Course"%></h1>
+						<h3 class="text-center mb-3"><%=bean.getId() > 0 ? "Update Course" : "Add Course"%></h3>
 
-		<h3 style="color: green"><%=succ%></h3>
-		<h3 style="color: red"><%=error%></h3>
+						<%
+						if (!succ.isEmpty()) {
+						%>
+						<div class="alert alert-success alert-dismissible fade show">
+							<button type="button" class="btn-close" data-bs-dismiss="alert"></button><%=succ%></div>
+						<%
+						}
+						%>
+						<%
+						if (!error.isEmpty()) {
+						%>
+						<div class="alert alert-danger alert-dismissible fade show">
+							<button type="button" class="btn-close" data-bs-dismiss="alert"></button><%=error%></div>
+						<%
+						}
+						%>
 
-		<form action="<%=ORSView.COURSE_CTL%>" method="post">
+						<form action="<%=ORSView.COURSE_CTL%>" method="post">
+							<input type="hidden" name="id"
+								value="<%=DataUtility.getStringData(bean.getId())%>">
 
-			<input type="hidden" name="id"
-				value="<%=DataUtility.getStringData(bean.getId())%>">
+							<div class="mb-3">
+								<label class="form-label">Name</label> <input type="text"
+									name="name" class="form-control"
+									placeholder="Enter Course Name"
+									value="<%=DataUtility.getStringData(bean.getName())%>">
+								<div class="text-danger small"><%=ServletUtility.getErrorMessage("name", request)%></div>
+							</div>
 
-			<table>
+							<div class="mb-3">
+								<label class="form-label">Description</label> <input type="text"
+									name="description" class="form-control"
+									placeholder="Enter description"
+									value="<%=DataUtility.getStringData(bean.getDescription())%>">
+								<div class="text-danger small"><%=ServletUtility.getErrorMessage("description", request)%></div>
+							</div>
 
-				<tr>
-					<th>Name</th>
-					<td><input type="text" name="name"
-						placeholder="Enter Course Name"
-						value="<%=DataUtility.getStringData(bean.getName())%>"></td>
-					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
-				</tr>
+							<div class="mb-3">
+								<label class="form-label">Duration</label> <input type="text"
+									name="duration" class="form-control"
+									placeholder="Enter duration"
+									value="<%=DataUtility.getStringData(bean.getDuration())%>">
+								<div class="text-danger small"><%=ServletUtility.getErrorMessage("duration", request)%></div>
+							</div>
 
-				<tr>
-					<th>Description</th>
-					<td><input type="text" name="description"
-						placeholder="Enter description"
-						value="<%=DataUtility.getStringData(bean.getDescription())%>"></td>
-					<td style="color: red"><%=ServletUtility.getErrorMessage("description", request)%></td>
-				</tr>
+							<div class="d-grid">
+								<input type="submit" name="operation" class="btn btn-dark"
+									value="<%=bean.getId() > 0 ? BaseCtl.OP_UPDATE : BaseCtl.OP_SAVE%>">
+							</div>
 
-				<tr>
-					<th>Duration</th>
-					<td><input type="text" name="duration"
-						placeholder="Enter duration"
-						value="<%=DataUtility.getStringData(bean.getDuration())%>"></td>
-					<td style="color: red"><%=ServletUtility.getErrorMessage("duration", request)%></td>
-				</tr>
-
-				<tr>
-					<th></th>
-					<td><input type="submit" name="operation"
-						value="<%=bean != null && bean.getId() > 0 ? BaseCtl.OP_UPDATE : BaseCtl.OP_SAVE%>"></td>
-
-				</tr>
-
-			</table>
-
-		</form>
-
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<%@include file="Footer.jsp"%>
