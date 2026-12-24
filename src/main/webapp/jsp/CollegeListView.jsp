@@ -3,8 +3,6 @@
 <%@page import="java.util.Iterator"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="java.util.List"%>
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -30,18 +28,23 @@
 		<h1>College List</h1>
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
-		
+
 		<button>
-			<a href="<%=ORSView.COLLEGE_REPORT_CTL%>">Print College Report</a>
+			<a href="<%=ORSView.COLLEGE_REPORT_CTL%>" target="_blank">Print
+				College Report PDF</a>
 		</button>
-		
+		<button>
+			<a href="<%=ORSView.COLLEGE_REPORT_CTL + "?type=doc"%>">Print
+				College Report DOC</a>
+		</button>
+
 		<form action="<%=ORSView.COLLEGE_LIST_CTL%>" method="post">
 
 			<table>
 				<tr>
 					<td><input type="text" name="phoneNo" value=""
 						placeholder="search by phoneNo"></td>
-					
+
 					<td><input type="submit" name="operation"
 						value="<%=BaseCtl.OP_SEARCH%>"></td>
 				</tr>
@@ -75,7 +78,7 @@
 					<td><%=bean.getState()%></td>
 					<td><%=bean.getCity()%></td>
 					<td><%=bean.getPhoneNo()%></td>
-					<td><a href="<%=ORSView.COLLEGE_CTL  + "?id=" + bean.getId()%>">Edit</a></td>
+					<td><a href="<%=ORSView.COLLEGE_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 
 				</tr>
 				<%

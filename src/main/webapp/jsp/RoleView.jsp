@@ -38,14 +38,14 @@
 				<tr>
 					<th>Name</th>
 					<td><input type="text" name="name"
-						placeholder="Enter Role name" value="<%=DataUtility.getStringData(bean.getName())%>"></td>
+						placeholder="Enter role name" value="<%=DataUtility.getStringData(bean.getName())%>"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
 				</tr>
 
 				<tr>
-					<th>description</th>
+					<th>Description</th>
 					<td><input type="text" name="description"
-						placeholder="Enter description" value="<%=DataUtility.getStringData(bean.getDescription())%>"></td>
+						placeholder="Enter role description" value="<%=DataUtility.getStringData(bean.getDescription())%>"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("description", request)%></td>
 				</tr>
 

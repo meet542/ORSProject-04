@@ -3,8 +3,6 @@
 <%@page import="java.util.Iterator"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="java.util.List"%>
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -29,6 +27,16 @@
 		<h1>Course List</h1>
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
+
+		<button>
+			<a href="<%=ORSView.COURSE_REPORT_CTL%>" target="_blank">Print
+				Course Report PDF</a>
+		</button>
+		<button>
+			<a href="<%=ORSView.COURSE_REPORT_CTL + "?type=doc"%>">Print
+				Course Report DOC</a>
+		</button>
+
 		<form action="<%=ORSView.COURSE_LIST_CTL%>" method="post">
 
 			<table border="1px" width="100%">
@@ -55,7 +63,7 @@
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
 					<td><%=bean.getDuration()%></td>
-					<td><a href = "<%=ORSView.COURSE_CTL + "?id=" + bean.getId()%>">Edit</a></td>
+					<td><a href="<%=ORSView.COURSE_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 				</tr>
 				<%
 				}

@@ -1,0 +1,130 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="StudentReport" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="971c10f8-79a3-448b-a2f5-3cfd9b83685a">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="MySQLAdapter"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Arial" fontSize="22.0" bold="true"/>
+	<style name="Column header" forecolor="#24545B" fontName="Arial" fontSize="10.0" bold="true"/>
+	<style name="Detail" mode="Transparent" fontName="Arial" fontSize="10.0"/>
+	<query language="SQL"><![CDATA[select * from  st_student limit 0,5]]></query>
+	<field name="id" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_student"/>
+	</field>
+	<field name="collegeName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="collegeName"/>
+		<property name="com.jaspersoft.studio.field.label" value="collegeName"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_student"/>
+	</field>
+	<field name="firstName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="firstName"/>
+		<property name="com.jaspersoft.studio.field.label" value="firstName"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_student"/>
+	</field>
+	<field name="lastName" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="lastName"/>
+		<property name="com.jaspersoft.studio.field.label" value="lastName"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_student"/>
+	</field>
+	<field name="dob" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="dob"/>
+		<property name="com.jaspersoft.studio.field.label" value="dob"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_student"/>
+	</field>
+	<field name="mobileNo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="mobileNo"/>
+		<property name="com.jaspersoft.studio.field.label" value="mobileNo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_student"/>
+	</field>
+	<field name="email" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="email"/>
+		<property name="com.jaspersoft.studio.field.label" value="email"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="st_student"/>
+	</field>
+	<background/>
+	<title height="78" splitType="Stretch">
+		<element kind="frame" uuid="3ae7f500-1bc7-4057-a452-b3470c6e41d0" x="-20" y="0" width="842" height="62" backcolor="#167D87" mode="Opaque">
+			<element kind="staticText" uuid="f0d539a5-efb6-4394-a820-c123a5e4d456" x="0" y="0" width="842" height="62" forecolor="#FFFFFF" fontName="Arial" fontSize="22.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Title">
+				<text><![CDATA[Student List Report]]></text>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="13"/>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="frame" uuid="cec84d10-5a49-4542-9665-4d115f3c42b8" x="0" y="0" width="802" height="26" backcolor="#E8F1F2" mode="Opaque">
+			<element kind="staticText" uuid="5475fa32-5fd4-4a99-8707-8483ebe03a93" x="0" y="0" width="50" height="26" forecolor="#24545B" fontName="Arial" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Column header">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="10a58570-a780-49a6-b2bf-eec88178da34"/>
+				<text><![CDATA[ID]]></text>
+			</element>
+			<element kind="staticText" uuid="57ddb3fb-1d2d-43b3-a294-c70aab9037a5" x="50" y="0" width="150" height="26" forecolor="#24545B" fontName="Arial" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Column header">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="be4c0bb4-1543-44a2-ae3f-01d37bf5710a"/>
+				<text><![CDATA[College Name]]></text>
+			</element>
+			<element kind="staticText" uuid="63dc8b28-adb0-4c85-bdde-b2abd973dab3" x="200" y="0" width="110" height="26" forecolor="#24545B" fontName="Arial" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Column header">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cab1b6d9-630d-4286-a7a9-7406f51e3f7f"/>
+				<text><![CDATA[First Name]]></text>
+			</element>
+			<element kind="staticText" uuid="fa4a33b3-e363-4dc5-820c-dbdb97a582fe" x="310" y="0" width="110" height="26" forecolor="#24545B" fontName="Arial" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Column header">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="27dff78e-0e7f-4497-a567-2fa8e5469ea5"/>
+				<text><![CDATA[Last Name]]></text>
+			</element>
+			<element kind="staticText" uuid="bee9a01f-8898-4f3b-9055-95e0bff08797" x="420" y="0" width="112" height="26" forecolor="#24545B" fontName="Arial" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Column header">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c521ec62-f653-411e-b6ae-67bd56620bee"/>
+				<text><![CDATA[Date of Birth]]></text>
+			</element>
+			<element kind="staticText" uuid="49eab061-8f4b-40a1-8ea5-e13401d20091" x="532" y="0" width="110" height="26" forecolor="#24545B" fontName="Arial" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Column header">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="64234933-e4da-4906-ac16-5547d4bdd7c1"/>
+				<text><![CDATA[Mobile No]]></text>
+			</element>
+			<element kind="staticText" uuid="c35a5117-8cd9-4b9d-b41a-e9cd2af79a6f" x="642" y="0" width="160" height="26" forecolor="#24545B" fontName="Arial" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle" style="Column header">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3e6e3114-d014-4009-8367-7d2b6ac80fc7"/>
+				<text><![CDATA[Email]]></text>
+			</element>
+		</element>
+		<element kind="line" uuid="666d7812-4156-464c-9fab-790ffdf517b8" x="0" y="27" width="802" height="1" forecolor="#BFCBCD"/>
+	</columnHeader>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<element kind="textField" uuid="291165cd-525f-40d3-a1dd-3e02e70f133c" x="0" y="0" width="50" height="26" fontName="Arial" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="10a58570-a780-49a6-b2bf-eec88178da34"/>
+				<expression><![CDATA[$F{id}]]></expression>
+			</element>
+			<element kind="textField" uuid="db03314e-2ca7-4bd0-87a0-a31db1fb5731" x="50" y="0" width="150" height="26" fontName="Arial" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="be4c0bb4-1543-44a2-ae3f-01d37bf5710a"/>
+				<expression><![CDATA[$F{collegeName}]]></expression>
+			</element>
+			<element kind="textField" uuid="860bd3f8-fea8-4084-9c7a-c162628670d0" x="200" y="0" width="110" height="26" fontName="Arial" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cab1b6d9-630d-4286-a7a9-7406f51e3f7f"/>
+				<expression><![CDATA[$F{firstName}]]></expression>
+			</element>
+			<element kind="textField" uuid="348c319c-c45c-4193-8600-9fc429913d17" x="310" y="0" width="110" height="26" fontName="Arial" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="27dff78e-0e7f-4497-a567-2fa8e5469ea5"/>
+				<expression><![CDATA[$F{lastName}]]></expression>
+			</element>
+			<element kind="textField" uuid="94caee3f-c084-43a7-a4d5-2629c5e167c9" x="420" y="0" width="112" height="26" pattern="dd-MM-yyyy" fontName="Arial" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c521ec62-f653-411e-b6ae-67bd56620bee"/>
+				<expression><![CDATA[$F{dob}]]></expression>
+			</element>
+			<element kind="textField" uuid="cc3c14d7-6bb8-4564-b2d6-de90d2960da6" x="532" y="0" width="110" height="26" fontName="Arial" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="64234933-e4da-4906-ac16-5547d4bdd7c1"/>
+				<expression><![CDATA[$F{mobileNo}]]></expression>
+			</element>
+			<element kind="textField" uuid="0326dc64-fbfc-4fc1-9b88-5545553b766e" x="642" y="0" width="160" height="26" fontName="Arial" fontSize="10.0" textAdjust="StretchHeight" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3e6e3114-d014-4009-8367-7d2b6ac80fc7"/>
+				<expression><![CDATA[$F{email}]]></expression>
+			</element>
+			<element kind="line" uuid="7a0f2a4b-2c16-4613-92c7-d696e65687ad" x="0" y="27" width="802" height="1" forecolor="#BFCBCD" positionType="FixRelativeToBottom"/>
+		</band>
+	</detail>
+	<columnFooter/>
+	<pageFooter height="24">
+		<element kind="line" uuid="1f564d24-42f5-47ae-aee3-ef1757920fe2" x="0" y="0" width="802" height="1" forecolor="#D5E0E2"/>
+		<element kind="textField" uuid="8e5d1eed-f2bb-485d-8419-f30be53e1a41" x="0" y="5" width="150" height="15" forecolor="#777777" fontName="Arial" fontSize="8.0" pattern="dd-MM-yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="adfe51d9-eb96-45b9-a79b-b799508e64a1" x="652" y="5" width="150" height="15" forecolor="#777777" fontName="Arial" fontSize="8.0" hTextAlign="Right">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary/>
+</jasperReport>

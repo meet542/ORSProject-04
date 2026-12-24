@@ -39,7 +39,7 @@
 			<table>
 
 				<tr>
-					<th>Roll No.</th>
+					<th><%=ms.get("marksheet.rollno")%></th>
 					<td><input type="text" name="rollNo"
 						placeholder="Enter Roll No."
 						value="<%=DataUtility.getStringData(bean.getRollNo())%>"></td>
@@ -47,7 +47,7 @@
 				</tr>
 
 				<tr>
-					<th>Name</th>
+					<th><%=ms.get("marksheet.name")%></th>
 					<td><%=HTMLUtility.getList("studentId", DataUtility.getStringData(bean.getStudentId()), studentList)%></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("studentId", request)%></td>
 				</tr>
@@ -60,7 +60,7 @@
 				</tr> --%>
 
 				<tr>
-					<th>Physics marks</th>
+					<th><%=ms.get("marksheet.")%></th>
 					<td><input type="text" name="physics"
 						placeholder="Enter physics maks"
 						value="<%=DataUtility.getStringData(bean.getPhysics())%>"></td>

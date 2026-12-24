@@ -8,6 +8,7 @@ import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.model.BaseModel;
 import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
+import in.co.rays.proj4.util.MessageSource;
 import in.co.rays.proj4.util.ServletUtility;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -228,8 +229,9 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 		System.out.println("service method");
 
 		preload(request);
+		getMessageSource(request);
 
-		if (request.getMethod().equals("POST") && validate(request) == false) {
+		if (request.getMethod().equals("POST") && !validate(request)) {
 			ServletUtility.forward(getView(), request, response);
 			return;
 		}
@@ -250,5 +252,13 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 	 * @return model object
 	 */
 	public abstract M getModel();
+	
+	public MessageSource getMessageSource(HttpServletRequest request) {
+
+		// MessageSource messagesource = (MessageSource)
+		// request.getServletContext().getAttribute("messagesource");
+		MessageSource messagesource = MessageSource.getInstance();
+		return messagesource;
+	}
 
 }

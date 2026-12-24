@@ -11,7 +11,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Marksheet List</title>
+<title><%=MessageSource.getInstance().get("marksheet.list.title")%></title>
 </head>
 <body>
 
@@ -29,13 +29,17 @@
 
 	<div align="center">
 
-		<h1>Marksheet List</h1>
+		<h1><%=ms.get("marksheet.add")%></h1>
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
-		
+
 		<button>
-			<a href="<%=ORSView.MARKSHEET_REPORT_CTL%>">Print Marksheet
-				Report</a>
+			<a href="<%=ORSView.MARKSHEET_REPORT_CTL%>" target="_blank">Print
+				Marksheet Report PDF</a>
+		</button>
+		<button>
+			<a href="<%=ORSView.MARKSHEET_REPORT_CTL + "?type=doc"%>">Print
+				Marksheet Report DOC</a>
 		</button>
 
 		<form action="<%=ORSView.MARKSHEET_LIST_CTL%>" method="post">
@@ -58,7 +62,6 @@
 				while (it.hasNext()) {
 					MarksheetBean bean = it.next();
 					StudentModel model = new StudentModel();
-		
 				%>
 				<tr align="center">
 					<td><input type="checkbox" name="ids"

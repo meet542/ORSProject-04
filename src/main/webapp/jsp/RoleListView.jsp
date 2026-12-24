@@ -3,8 +3,6 @@
 <%@page import="java.util.Iterator"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="java.util.List"%>
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -31,7 +29,11 @@
 		<h3 style="color: red"><%=errMsg%></h3>
 		
 		<button>
-			<a href="<%=ORSView.ROLE_REPORT_CTL%>">Print Role Report</a>
+			<a href="<%=ORSView.ROLE_REPORT_CTL%>" target="_blank">Print Role Report PDF</a>
+		</button>
+		<button>
+			<a href="<%=ORSView.ROLE_REPORT_CTL + "?type=doc"%>">Print
+				Role Report DOC</a>
 		</button>
 		
 		<form action="<%=ORSView.ROLE_LIST_CTL%>" method="post">

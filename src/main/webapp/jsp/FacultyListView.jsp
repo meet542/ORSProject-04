@@ -5,9 +5,6 @@
 <%@page import="java.util.Iterator"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="java.util.List"%>
-
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -34,6 +31,15 @@
 		<h1>Faculty List</h1>
 		<h3 style="color: green"><%=succMsg%></h3>
 		<h3 style="color: red"><%=errMsg%></h3>
+
+		<button>
+			<a href="<%=ORSView.FACULTY_REPORT_CTL%>" target="_blank">Print
+				Faculty Report PDF</a>
+		</button>
+		<button>
+			<a href="<%=ORSView.FACULTY_REPORT_CTL + "?type=doc"%>">Print
+				Faculty Report DOC</a>
+		</button>
 
 		<form action="<%=ORSView.FACULTY_LIST_CTL%>" method="post">
 
